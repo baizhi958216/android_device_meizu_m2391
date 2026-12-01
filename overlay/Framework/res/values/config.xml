@@ -76,7 +76,7 @@
         <item>1086.0</item>
     </array>
 
-    <!-- M2391Gestures synchronizes this setting with the Meizu binary mask. -->
+    <!-- WuwaM2391Gestures synchronizes this setting with the Meizu binary mask. -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
     <!-- Use the platform Doze service rather than Flyme's framework hooks. -->

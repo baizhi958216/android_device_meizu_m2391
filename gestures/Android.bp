@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 android_app {
-    name: "M2391Gestures",
+    name: "WuwaM2391Gestures",
     srcs: ["src/**/*.java"],
     resource_dirs: ["res"],
     platform_apis: true,

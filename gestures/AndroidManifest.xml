@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.lineageos.m2391.gestures"
+    package="dev.wuwa.m2391.gestures"
     android:sharedUserId="android.uid.system">
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />
@@ -12,12 +12,10 @@
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
     <application
-        android:name=".GestureApplication"
-        android:label="M2391 Gestures"
+        android:label="@string/gesture_app_name"
         android:allowBackup="false"
-        android:directBootAware="true"
-        android:persistent="true">
-        <activity android:name=".LiftToWakeSettings"
+        android:directBootAware="true">
+        <activity android:name=".PickupSettings"
             android:label="@string/lift_to_wake_title"
             android:theme="@android:style/Theme.DeviceDefault.Settings"
             android:exported="true">
@@ -29,7 +27,7 @@
             <meta-data android:name="com.android.settings.summary"
                 android:resource="@string/lift_to_wake_summary" />
         </activity>
-        <activity android:name=".GameTouchSettings"
+        <activity android:name=".TouchRateSettings"
             android:label="@string/game_touch_title"
             android:theme="@android:style/Theme.DeviceDefault.Settings"
             android:exported="true">
@@ -41,10 +39,13 @@
             <meta-data android:name="com.android.settings.summary"
                 android:resource="@string/game_touch_summary" />
         </activity>
-        <receiver android:name=".BootReceiver" android:exported="false">
+        <service android:name=".HardwareService" android:process=":hardware"
+            android:singleUser="true" android:exported="false" />
+        <receiver android:name=".Startup" android:singleUser="true" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
     </application>
