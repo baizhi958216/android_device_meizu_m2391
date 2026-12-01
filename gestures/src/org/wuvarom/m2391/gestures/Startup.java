@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-package dev.wuwa.m2391.gestures;
+package org.wuvarom.m2391.gestures;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
