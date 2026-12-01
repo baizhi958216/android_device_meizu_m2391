@@ -5,7 +5,7 @@
 ```sh
 source build/envsetup.sh
 export SOONG_INCREMENTAL_ANALYSIS=false
-lunch wuwa_m2391 aosp_current userdebug
+lunch wuwa_m2391 cp2a userdebug
 m -j24 wuwa
 ```
 

@@ -164,6 +164,8 @@ $(call soong_config_set,qtidisplay,gralloc_handle_has_reserved_size,true)
 $(call soong_config_set,qtidisplay,gralloc_handle_has_ubwcp_format,false)
 
 # Wi-Fi (source-built wpa_supplicant, hostapd, and QCOM Wi-Fi HAL)
+# The CAF qcwcn namespace provides the HAL and the Soong supplicant configuration.
+TARGET_USES_HARDWARE_QCOM_WLAN := false
 BOARD_WLAN_DEVICE := qcwcn
 BOARD_HOSTAPD_DRIVER := NL80211
 BOARD_HOSTAPD_PRIVATE_LIB := lib_driver_cmd_$(BOARD_WLAN_DEVICE)
