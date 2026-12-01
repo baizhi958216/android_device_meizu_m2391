@@ -59,14 +59,11 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.demura-service \
     M2391Gestures \
     M2391CarrierConfig \
-    M2391ApertureOverlay \
     M2391FrameworkOverlay \
     M2391SettingsOverlay \
-    M2391LineageOverlay \
     M2391TelephonyOverlay \
     M2391SystemUIOverlay \
     M2391TetheringOverlay \
-    M2391TetheringOverlayGoogle \
     M2391WifiOverlay \
     M2391UwbOverlay \
     android.hidl.allocator@1.0-service \
