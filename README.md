@@ -4,9 +4,9 @@
 
 ```sh
 source build/envsetup.sh
-source vendor/lineage/vars/aosp_target_release
-lunch lineage_m2391 "$aosp_target_release" userdebug
-mka bacon
+export SOONG_INCREMENTAL_ANALYSIS=false
+lunch wuwa_m2391 aosp_current userdebug
+m -j24 wuwa
 ```
 
 ## Spec Sheet
