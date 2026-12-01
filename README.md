@@ -6,7 +6,7 @@ After initializing the WuWaROM `lily` manifest, install this device's local mani
 
 ```sh
 mkdir -p .repo/local_manifests
-curl -fL https://raw.githubusercontent.com/baizhi958216/android_device_meizu_m2391/lily/local_manifest.xml -o .repo/local_manifests/m2391.xml
+curl -fL https://raw.githubusercontent.com/baizhi958216/android_device_meizu_m2391/refs/heads/lily/local_manifest.xml -o .repo/local_manifests/m2391.xml
 repo sync -c
 ```
 

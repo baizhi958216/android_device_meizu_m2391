@@ -2,8 +2,7 @@
 <manifest>
   <remote name="m2391-maintainer" fetch="https://github.com/baizhi958216" />
   <project path="device/meizu/m2391" name="baizhi958216/android_device_meizu_m2391" remote="github" revision="refs/heads/lily" upstream="refs/heads/lily" />
-  <extend-project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="m2391-maintainer" revision="3ca1445085cc404a43976e84b18974642fee6809" upstream="refs/heads/m2391-lily">
-    </extend-project>
+  <extend-project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="m2391-maintainer" revision="3ca1445085cc404a43976e84b18974642fee6809" upstream="refs/heads/m2391-lily" />
   <extend-project path="hardware/qcom-caf/sm8550/audio/agm" name="android_vendor_qcom_opensource_agm" remote="m2391-maintainer" revision="9db1525109b60b2d557e3292e06a098450500b2d" upstream="refs/heads/m2391-lily" />
   <extend-project path="hardware/qcom-caf/sm8550/display" name="android_hardware_qcom_display" remote="m2391-maintainer" revision="1ae5c09871509ff45c0ab621efb9eaf116aaa1c7" upstream="refs/heads/m2391-lily" />
   <project path="kernel/meizu/m2391" name="baizhi958216/android_kernel_meizu_m2391" remote="github" revision="d3fdffbf59f5b1116307123362abed59e083ec74" upstream="oss/lineage-24.0-6.18" />
