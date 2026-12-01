@@ -3,6 +3,9 @@ DEVICE_PATH := device/meizu/m2391
 
 include build/make/target/board/BoardConfigMainlineCommon.mk
 
+# The wuwa framework exposes the AOSP resource table.
+$(call soong_config_set_bool,lineage_sdk,disable_resources,true)
+
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-2a
 TARGET_CPU_ABI := arm64-v8a
