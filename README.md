@@ -2,13 +2,15 @@
 
 ## Build
 
-After initializing the WuWaROM `lily` manifest, install this device's local manifest from the root of the Android source tree. It selects the device, vendor, kernel, kernel modules and three hardware repositories.
+After initializing the WuWaROM `lily` manifest, install this device's local manifest from the root of the Android source tree. It selects the device tree, vendor files, kernel and kernel modules.
 
 ```sh
 mkdir -p .repo/local_manifests
 curl -fL https://raw.githubusercontent.com/baizhi958216/android_device_meizu_m2391/refs/heads/lily/local_manifest.xml -o .repo/local_manifests/m2391.xml
 repo sync -c
 ```
+
+Sourcing the build environment applies the four patches in this device tree to the upstream CAF sources. Repeated runs skip patches already applied.
 
 ```sh
 source build/envsetup.sh
