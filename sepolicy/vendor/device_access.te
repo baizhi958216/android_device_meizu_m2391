@@ -169,6 +169,9 @@ allow hal_uwb_default proc_mz_info:file r_file_perms;
 # init.qcom.post_boot.sh enables SSR and WLAN self-recovery.
 set_prop(vendor_qti_init_shell, vendor_ssr_prop)
 allow vendor_qti_init_shell sysfs_cnss_recovery:file rw_file_perms;
+# Linux 6.18 enforces netlink_route_socket nlmsg xperms for RTM_GETLINK (0x12) and RTM_GETADDR (0x16).
+allowxperm vendor_dlsc self:netlink_route_socket nlmsg { 0x12 };
+allowxperm hal_tetheroffload_default self:netlink_route_socket nlmsg { 0x12 0x16 };
 # init.qcom.post_boot.sh publishes the board camera identifier from soc0.
 set_prop(vendor_qti_init_shell, vendor_meizu_camera_id_prop)
 get_prop(hal_camera_default, vendor_meizu_camera_id_prop)
