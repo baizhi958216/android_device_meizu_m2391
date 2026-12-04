@@ -166,6 +166,9 @@ allow hal_uwb_default vendor_persist_uwb_file:dir r_dir_perms;
 allow hal_uwb_default mnt_vendor_file:dir search;
 allow hal_uwb_default vendor_persist_uwb_file:file r_file_perms;
 allow hal_uwb_default proc_mz_info:file r_file_perms;
+# init.qcom.post_boot.sh enables SSR and WLAN self-recovery.
+set_prop(vendor_qti_init_shell, vendor_ssr_prop)
+allow vendor_qti_init_shell sysfs_cnss_recovery:file rw_file_perms;
 # init.qcom.post_boot.sh publishes the board camera identifier from soc0.
 set_prop(vendor_qti_init_shell, vendor_meizu_camera_id_prop)
 get_prop(hal_camera_default, vendor_meizu_camera_id_prop)
