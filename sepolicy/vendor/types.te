@@ -31,6 +31,7 @@ type proc_rstinfo_file, fs_type, proc_type;
 type st_dtof_device, dev_type;
 type sysfs_st_dtof, fs_type, sysfs_type;
 type swap_dfp_allow_sysfs, fs_type, sysfs_type;
+type sysfs_cnss_recovery, fs_type, sysfs_type;
 type sysfs_display_file, fs_type, mlstrustedobject, sysfs_type;
 type sysfs_fingerprint_file, fs_type, sysfs_type;
 type sysfs_pstore_file, fs_type, sysfs_type;
