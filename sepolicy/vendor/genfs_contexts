@@ -87,3 +87,6 @@ genfscon sysfs "/devices/platform/soc/soc:qcom,pmic_glink/pmic_glink.m2391-charg
 genfscon sysfs "/devices/platform/soc/soc:qcom,pmic_glink/pmic_glink.m2391-charger.0/wakeup" u:object_r:sysfs_wakeup:s0
 genfscon sysfs "/devices/platform/soc/soc:qcom,pmic_glink/pmic_glink.ucsi.0/power_supply/ucsi-source-psy-pmic_glink.ucsi.01" u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs "/devices/platform/soc/soc:qcom,pmic_glink/pmic_glink.ucsi.0/power_supply/ucsi-source-psy-pmic_glink.ucsi.01/wakeup" u:object_r:sysfs_wakeup:s0
+
+# CNSS WLAN self-recovery control (symlinked from /sys/kernel/cnss/recovery).
+genfscon sysfs "/devices/platform/soc/b0000000.qcom,cnss-qca-converged/recovery" u:object_r:sysfs_cnss_recovery:s0
