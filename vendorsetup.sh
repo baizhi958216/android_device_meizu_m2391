@@ -10,6 +10,7 @@ for _m2391_spec in \
     "bionic:bionic-remove-custom-rom-hide.patch" \
     "hardware/qcom-caf/common:hardware-qcom-caf-common-audio-multilib.patch" \
     "hardware/qcom-caf/sm8550/audio/agm:hardware-qcom-caf-sm8550-audio-agm-portability.patch" \
+    "hardware/qcom-caf/sm8550/audio/primary-hal:hardware-qcom-caf-sm8550-audio-voice-dual-mic.patch" \
     "hardware/qcom-caf/sm8550/display:hardware-qcom-caf-sm8550-display-boot-resolution.patch" \
     "hardware/qcom-caf/sm8550/display:hardware-qcom-caf-sm8550-display-linux-618-ion.patch"; do
     _m2391_repo="${_m2391_spec%%:*}"
