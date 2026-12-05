@@ -1,0 +1,64 @@
+diff --git a/hal/AudioVoice.cpp b/hal/AudioVoice.cpp
+index 2b3843f..c51b8b3 100644
+--- a/hal/AudioVoice.cpp
++++ b/hal/AudioVoice.cpp
+@@ -33,6 +33,7 @@
+ #define LOG_NDEBUG 0
+ 
+ #include <stdio.h>
++#include <android-base/properties.h>
+ #include <cutils/str_parms.h>
+ #include "audio_extn.h"
+ #include "AudioVoice.h"
+@@ -45,6 +46,16 @@
+ #endif
+ 
+ 
++// The m2391 ACDB selects the endfire voice graph through the TX custom key.
++static void setBuiltinVoiceMicKey(pal_device &tx) {
++    static const bool isM2391 =
++        android::base::GetProperty("ro.product.vendor.device", "") == "m2391";
++    if (isM2391 && (tx.id == PAL_DEVICE_IN_HANDSET_MIC ||
++                    tx.id == PAL_DEVICE_IN_SPEAKER_MIC)) {
++        strlcpy(tx.custom_config.custom_key, "dual-mic", sizeof(tx.custom_config.custom_key));
++    }
++}
++
+ int AudioVoice::SetMode(const audio_mode_t mode) {
+     int ret = 0;
+ 
+@@ -707,7 +718,7 @@ int AudioVoice::VoiceStart(voice_session_t *session) {
+     int ret;
+     struct pal_stream_attributes streamAttributes;
+     std::shared_ptr<AudioDevice> adevice = AudioDevice::GetInstance();
+-    struct pal_device palDevices[2];
++    struct pal_device palDevices[2]{};
+     struct pal_channel_info out_ch_info = {0, {0}}, in_ch_info = {0, {0}};
+     pal_param_payload *param_payload = nullptr;
+ 
+@@ -832,7 +843,7 @@ int AudioVoice::VoiceStart(voice_session_t *session) {
+         AHAL_INFO("Setting custom key as %s", palDevices[0].custom_config.custom_key);
+     }
+ 
+-    //streamAttributes.in_media_config.ch_info = ch_info;
++    setBuiltinVoiceMicKey(palDevices[0]);
+     ret = pal_stream_open(&streamAttributes,
+                           2,
+                           palDevices,
+@@ -998,7 +1009,7 @@ int AudioVoice::VoiceStop(voice_session_t *session) {
+ 
+ int AudioVoice::VoiceSetDevice(voice_session_t *session) {
+     int ret = 0;
+-    struct pal_device palDevices[2];
++    struct pal_device palDevices[2]{};
+     struct pal_channel_info out_ch_info = {0, {0}}, in_ch_info = {0, {0}};
+     std::shared_ptr<AudioDevice> adevice = AudioDevice::GetInstance();
+     pal_param_payload *param_payload = nullptr;
+@@ -1138,6 +1149,7 @@ int AudioVoice::VoiceSetDevice(voice_session_t *session) {
+     }
+ 
+     if (session && session->pal_voice_handle) {
++        setBuiltinVoiceMicKey(palDevices[0]);
+         ret = pal_stream_set_device(session->pal_voice_handle, 2, palDevices);
+         if (ret) {
+             AHAL_ERR("Pal Stream Set Device failed %x", ret);
