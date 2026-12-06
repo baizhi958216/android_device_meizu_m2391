@@ -157,6 +157,10 @@ module = ExtractUtilsModule(
         .regex_replace(
             r'\s*<hal format="hidl">\s*<name>vendor\.qti\.hardware\.factory</name>[\s\S]*?</hal>',
             '',
+        )
+        .regex_replace(
+            r'\s*<hal format="hidl">\s*<name>vendor\.qti\.hardware\.soter</name>[\s\S]*?</hal>',
+            '',
         ),
     },
     extract_fns={

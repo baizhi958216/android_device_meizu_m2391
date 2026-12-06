@@ -619,7 +619,7 @@ vendor/lib64/libtlpd_logger.so|ba64ad68c1500d16a937ff7038efd8357c792990
 # Core - VINTF metadata
 vendor/etc/vintf/compatibility_matrix.xml;EXTRACT_ONLY|0054d2bfd8287d12a12fc7d13a7c08ecb39c4fa5
 vendor/etc/vintf/manifest/manifest_non_qmaa_extn.xml;EXTRACT_ONLY|976d39efc9a627fa167bec59e39dabd3a04c2ca9
-vendor/etc/vintf/manifest_kalama.xml;EXTRACT_ONLY|983a88a6d0da0d3527951bf191aa9f300f6e5681|0097ebd6ca75185816bccfeeef8e1d2877ca2c5b
+vendor/etc/vintf/manifest_kalama.xml;EXTRACT_ONLY|983a88a6d0da0d3527951bf191aa9f300f6e5681|0b407bf3a186b217983ea00144a9abc535cc3348
 
 # Diagnostics
 system_ext/lib/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_system_ext|105d4bb55ff9195e342c36b886055fdd6e41b3f3
@@ -900,9 +900,8 @@ vendor/lib64/vendor.xingji.hardware.biometrics.face@1.0.so|899a239cb46a3a6f0ac37
 vendor/lib64/libmzfactory.so|d3dfb4779e3759d7a2f529958d3b514454a35b69
 
 # Fingerprint - Payment services
-# Platform signing preserves android.uid.system for the app-to-HAL bridges.
+# Platform signing preserves android.uid.system for the app-to-HAL bridge.
 system/app/IFAAService/IFAAService.apk;EXTRACT_ONLY;FILEGROUP=m2391_ifaa_service_apk|02601e0102233e1006ed555ba3bcb54f72f11e08
-system/app/SoterService/SoterService.apk;EXTRACT_ONLY;FILEGROUP=m2391_soter_service_apk|37bc7210b9a4843c522f275e23d4a4c8c2228fb7
 
 # Fingerprint
 vendor/app/QFingerprintService/QFingerprintService.apk;PRESIGNED|8c42293ce10d22a67ea3312db94ae0b814e0983e
@@ -2009,27 +2008,23 @@ vendor/bin/GPTEE_Sample_client|e99b1e06b0625d1bfb3556d20c8cbc45d7612499
 vendor/bin/hw/vendor.meizu.hardware.fido@2.0-service|7b851435c8648ef9607c9820b3c8d68fe6b54f2b
 vendor/bin/hw/vendor.meizu.hardware.ifaa@1.0-service|559f4c236539533d0b952901af4c8d01613005d5
 vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service|c11df88f16372d538fcf0db8c7f63651b9b00cc5
-vendor/bin/hw/vendor.qti.hardware.soter@1.0-service|5b32d3d36a4f38ebe6dde4c82b1a416b5eb4bfe1
 vendor/bin/qseecom_sample_client|4cee8d70998d876b42ed4811206d4501ff332669
 vendor/bin/qseecomd|14cf5ef6f68f0414d906e1c4c4560e2d99ef0997
 vendor/bin/rpmbClient|ce01ac9e84de20c3025db180a6039e9ba03fb2b0
 vendor/bin/smcinvoke_example|9f360d4a020b430d529b2d8e79cd3a9cfb96f75d
 vendor/bin/smcinvoke_skeleton|daee6b6699d4ef0c2cf63bac2ed9e24c48b9e774
 vendor/bin/smcinvoke_skeleton_cpp|ad143328372d48c0b737ccbeacd952a460a11268
-vendor/bin/vendor.qti.hardware.soter@1.0-provision|eb6c33a1719b86bb53f607949d8666934e9fc325
 vendor/etc/gpfspath_oem_config.xml|7aeade35b0bbe27530f6aca8c1ed5192a7acf59d
 vendor/etc/init/qseecomd.rc|2e9881d40839e6ec2e355a807b2a9b07b4c44793
 vendor/etc/init/vendor.meizu.hardware.fido@2.0-service.rc|65d835b858afb5c372b580f7ce706e81194369c9
 vendor/etc/init/vendor.meizu.hardware.ifaa@1.0-service.rc|f0e44832a74baca539ff145f662ca1514fc357ba
 vendor/etc/init/vendor.qti.hardware.qseecom@1.0-service.rc|0f43244d70d5efc1e4f089b926a9dc4f59e53db1
-vendor/etc/init/vendor.qti.hardware.soter@1.0-service.rc|76447a61ad5529949365eeb7e8ca000e48bd28ae
 vendor/etc/ssg/ta_config.json|a603b321ea1d383d46b0ea250a5ceecc19dfa2bb
 vendor/etc/vintf/manifest/vendor.meizu.hardware.fido@2.0-service.xml;EXTRACT_ONLY|67dec913ed60f39df50dc00ff198937bf6d296f1
 vendor/etc/vintf/manifest/vendor.meizu.hardware.ifaa@1.0-service.xml;EXTRACT_ONLY|439664c404088e0f0e6041ed79be25fb62fee684
 vendor/lib64/com.qti.qseeaon.so|20721156aa53a41ecfb0edf763fdf84a813be490
 vendor/lib64/com.qti.qseeutils.so|ce03333cbe54eab34291a5ead98063415443cef7
 vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so|95be45f8b4759eb3bdaaeda06aef7c53a9e15b33
-vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so|899b5fa9551b25117f37a8d2abe0186b847a2bd6
 vendor/lib64/libGPMTEEC_vendor.so|a5952b8f93673153df6f6ae7179648541a29f36f
 vendor/lib64/libGPTEE_vendor.so|4c0db30b9f7b4068b0177f7c8a00cce33e200396
 vendor/lib64/libGPreqcancel.so|8a0435bd4cc4a7f5999970937543ae9196c4641a
@@ -2054,7 +2049,6 @@ vendor/lib64/vendor.meizu.hardware.fido@2.0.so|6bb494165faa90618319584ac6ab330c8
 vendor/lib64/vendor.meizu.hardware.ifaa@1.0.so|8c2717e5b68779b9cd39ece7416b46f2a7f495db
 vendor/lib64/vendor.qti.hardware.qseecom@1.0.so|cb636de822862ec251edf94604ff686bddd64d6b
 vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so|4a0536f30b81e1a88a101a742d6c1b86c91c6b47
-vendor/lib64/vendor.qti.hardware.soter@1.0.so|8e3780dce9e0a79650b769b306207195561a3562
 
 # Security - TEE and authentication - Firmware
 vendor/firmware/mzfido64.b00|6d9129468ca49e6badd110537a292ef18ee95d48
