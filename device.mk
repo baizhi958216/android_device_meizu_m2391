@@ -98,12 +98,18 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/display/display_port_130.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_130.xml
 
+# Default built-in voice call TX graphs to dual-mic endfire matching stock ACDB.
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/audio/resourcemanager_kalama_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/resourcemanager_kalama_mtp.xml \
+    $(DEVICE_PATH)/configs/audio/usecaseKvManager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usecaseKvManager.xml
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.biometrics.face.xml
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/init/init.camera.m2391.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.camera.m2391.rc \
     $(DEVICE_PATH)/configs/init/init.m2391-charger.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m2391-charger.rc \
+    $(DEVICE_PATH)/configs/init/init.m2391-display.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m2391-display.rc \
     $(DEVICE_PATH)/configs/init/init.m2391-usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m2391-usb.rc
 
 # The generic default only covers cameras 0/1 and omits 4K. Include the physical
