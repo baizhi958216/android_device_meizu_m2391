@@ -345,10 +345,10 @@ PRODUCT_PACKAGES += \
     lib_bt_ble:64 \
     lib_bt_bundle:64 \
     libagm:64 \
-    libagm_compress_plugin \
-    libagm_mixer_plugin \
-    libagm_pcm_plugin \
-    libagmclient \
+    libagm_compress_plugin:64 \
+    libagm_mixer_plugin:64 \
+    libagm_pcm_plugin:64 \
+    libagmclient:64 \
     libar-acdb:64 \
     libar-gpr:64 \
     libar-gsl:64 \
@@ -366,7 +366,7 @@ PRODUCT_PACKAGES += \
     libqcomvisualizer:64 \
     libqcomvoiceprocessing:64 \
     librmnetctl \
-    libsndcardparser \
+    libsndcardparser:64 \
     libvolumelistener:64 \
     vendor.qti.hardware.AGMIPC@1.0.vendor \
     vendor.qti.hardware.AGMIPC@1.0-impl:64 \
