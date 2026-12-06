@@ -59,6 +59,7 @@ public final class GestureApplication extends Application {
         mHandler = new Handler(thread.getLooper());
         mLiftToWake = new LiftToWakeController(this, mHandler);
         GameTouchController gameTouch = new GameTouchController(this, mHandler);
+        new BootResolutionController(this, mHandler);
         ContentObserver observer = new ContentObserver(mHandler) {
             @Override
             public void onChange(boolean selfChange) {
