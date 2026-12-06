@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Linux 6.18 pmic_glink waits for the msm/adsp/charger_pd PDR lookup before
+# bringing qti_battery_charger online. vendor.pd_mapper is in class core, which
+# does not start in charger mode, leaving battery/usb power_supply nodes stuck
+# at -ENODATA and causing vendor.charger to power off in a loop.
+on charger
+    start vendor.pd_mapper
