@@ -29,9 +29,6 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 
 $(call soong_config_set_bool,qtidisplay,default,true)
 
-# The stock HIDL audio HAL keeps the Android 13 audio port layout.
-$(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
-
 # The stock QTI audio service was 64-bit (android.hardware.audio.service_64) and the
 # Qualcomm AudioReach stack (GSL/AGM/PAL) only works from a 64-bit process: in a
 # 32-bit one its gsl_init() fails with "ar_shmem_alloc failed" -> AGM init fails ->
@@ -42,7 +39,6 @@ $(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
 
 # AudioReach, Codec2 audio and SoundTrigger are hosted by 64-bit services.
 # Keep the unrelated 32-bit OMX, external camera and application stacks.
-$(call soong_config_set,qtiaudio,compile_multilib,64)
 $(call soong_config_set,soundtrigger,audioserver_multilib,64)
 $(call soong_config_set,qtiaudio,feature_agm_hidl,true)
 $(call soong_config_set,qtiaudio,feature_pal_hidl,true)
@@ -146,10 +142,6 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/properties/vendor.prop
 TARGET_ODM_PROP += $(DEVICE_PATH)/configs/properties/odm.prop
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab.qcom
 
-# Combine the audio module UAPI with the core kernel's ADSP sleep-monitor UAPI.
-$(call soong_config_set,qtiaudio,kernel_headers,//device/meizu/m2391:m2391_audio_kernel_headers)
-# NFC uses the kernel module tree's userspace UAPI export directly.
-$(call soong_config_set,qtinfc,kernel_headers,//kernel/meizu/m2391-modules:qti_nfc_kernel_headers)
 # Point source-built Power and Display HALs at the QSSI display interfaces.
 $(call soong_config_set,qtidisplay,headers_namespace,vendor/qcom/opensource/commonsys-intf/display)
 $(call soong_config_set,qtidisplay,libdisplayconfig_qti_namespace,hardware/qcom-caf/sm8550)
