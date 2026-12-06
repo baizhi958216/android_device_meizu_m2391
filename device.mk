@@ -103,6 +103,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/init/init.camera.m2391.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.camera.m2391.rc \
+    $(DEVICE_PATH)/configs/init/init.m2391-charger.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m2391-charger.rc \
     $(DEVICE_PATH)/configs/init/init.m2391-usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m2391-usb.rc
 
 # The generic default only covers cameras 0/1 and omits 4K. Include the physical
