@@ -84,6 +84,11 @@
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
     <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <!-- Do not keep wallpaper compositing active in DOZE (avoids full-screen GPU
+         client composition and blur redraw loops during AOD) and let PowerHAL
+         exit interactive boost mode while the display remains in DOZE. -->
+    <bool name="config_dozeSupportsAodWallpaper">false</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
     <!-- No vendor brightness-bucket sensor is exposed to the platform Doze service. -->
     <integer name="config_screenBrightnessDoze">20</integer>
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.08</item>

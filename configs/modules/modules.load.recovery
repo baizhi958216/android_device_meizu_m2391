@@ -179,6 +179,7 @@ gh_irq_lend.ko
 gh_mem_notifier.ko
 qcom-vadc-common.ko
 qcom-spmi-adc5-gen3.ko
+qcom-spmi-adc-tm5-gen3.ko
 industrialio-buffer-cb.ko
 nvmem_qfprom.ko
 boot_mode.ko
