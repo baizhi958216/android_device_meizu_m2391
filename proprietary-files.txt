@@ -534,7 +534,6 @@ vendor/etc/init/fix.1347671.rc|fc8e300f42c805455c4141a85af8899e5bbc2dbb
 vendor/etc/init/hw/init.qcom.rc|945222d589659309fa6a6d544354494534356380|419363ec0e4dbc3e7d927983fb48f5e8df64483d
 vendor/etc/init/hw/init.qti.kernel.rc|659f22f8d9a5c048ab7a12bf7a98ccb063976bc4
 vendor/etc/init/hw/init.qti.ufs.rc|95eae15b3e1def85866edfe617f1ea737dbbbafd
-vendor/etc/init/hw/init.target.rc|72726de5b0d55a6d31b01af889048ce7606b4ec1
 vendor/etc/init/init.qdmastats.rc|b5cd45247ca956f53bed21d53df14556599d33b6
 vendor/etc/init/tlpd.rc|459836b123db27753cc70c7a02f2bbfa392776ea
 vendor/etc/init/update_erf_partition.rc|07635335ccf617670849f8a83ece948f95beceb6
