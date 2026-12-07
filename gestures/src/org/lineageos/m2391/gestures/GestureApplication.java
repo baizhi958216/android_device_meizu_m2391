@@ -6,7 +6,6 @@ package org.lineageos.m2391.gestures;
 
 import android.app.ActivityManager;
 import android.app.Application;
-import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -16,7 +15,6 @@ import android.hardware.biometrics.BiometricStateListener;
 import android.hardware.fingerprint.FingerprintManager;
 import android.os.Handler;
 import android.os.HandlerThread;
-import android.os.PowerManager;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
@@ -32,19 +30,9 @@ public final class GestureApplication extends Application {
     private LiftToWakeController mLiftToWake;
     private FingerprintManager mFingerprintManager;
     private boolean mFingerprintListenerRegistered;
-    private boolean mKeyguardAuthenticationRunning;
     private int mRetries;
     private final Runnable mApply = this::applySetting;
     private final BiometricStateListener mFingerprintListener = new BiometricStateListener() {
-        @Override
-        public void onStateChanged(int newState) {
-            mHandler.post(() -> {
-                mKeyguardAuthenticationRunning =
-                        newState == BiometricStateListener.STATE_KEYGUARD_AUTH;
-                synchronizeSetting();
-            });
-        }
-
         @Override
         public void onEnrollmentsChanged(int userId, int sensorId, boolean hasEnrollments) {
             synchronizeSetting();
@@ -120,15 +108,12 @@ public final class GestureApplication extends Application {
             boolean doubleTapEnabled = Settings.Secure.getIntForUser(getContentResolver(),
                     Settings.Secure.DOUBLE_TAP_TO_WAKE, 0, userId) != 0;
             // The ultrasonic HAL authenticates from its hardware interrupt. Without
-            // bit 24, Goodix disables this path when the display enters DOZE_SUSPEND.
-            // During AOD entry keyguard may report not showing even though its
-            // authentication client is running. Keep the interrupt armed while
-            // noninteractive, including when this process restarts during AOD.
-            boolean fingerprintRequested = mKeyguardAuthenticationRunning
-                    || !getSystemService(PowerManager.class).isInteractive()
-                    || getSystemService(KeyguardManager.class).isKeyguardLocked();
+            // bit 24, goodix_meizu_suspend() powers off the touch/FOD interrupt path
+            // when the panel blanks — ~200 ms before ACTION_SCREEN_OFF or keyguard's
+            // BiometricStateListener arrives. FOD_switch_enable is only read on
+            // suspend and in gesture mode, so keep bit 24 armed whenever the user
+            // has enrolled fingerprints and allows screen-off auth.
             boolean fingerprintEnabled = mFingerprintManager != null
-                    && fingerprintRequested
                     && mFingerprintManager.hasEnrolledFingerprints(userId)
                     && Settings.Secure.getIntForUser(getContentResolver(),
                             DOZE_PULSE_ON_AUTH, 1, userId) != 0;
