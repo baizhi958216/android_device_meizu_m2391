@@ -2298,7 +2298,6 @@ vendor/bin/hw/vendor.qti.hardware.limits@1.2-service|6252d293f37d4b8838a4a5ef4de
 vendor/bin/thermal-engine-v2|4a82f502f0ee49ef9e012af50d900cbfbc6185c1
 vendor/etc/init/init_thermal-engine-v2.rc|b1947eeb12b3c6c5c5c68d418f5b63c5c1e305b1
 vendor/etc/init/vendor.qti.hardware.limits-service.rc|0fa67b6a3276120b6fb431bec50c82ce23746e8e
-vendor/etc/thermal-engine.conf|e2363804deddc240a32af259bd75d57e0b2ba29a
 vendor/etc/thermal.benchmark.conf|2d24cdc2cf60026da2cb0f7f366646301eb8fd1b
 vendor/etc/thermal.high.conf|93f0982b76e0d6e3875a8f99706facc19a8e4524
 vendor/etc/thermal.low.conf|fe35f2452a4156d5fabefece368006175dd196a3
