@@ -518,7 +518,6 @@ vendor/bin/init.crda.sh;MAKE_COPY_RULE_ONLY|22aa2f5bf92e6574bee4f9ac8986caf358f8
 vendor/bin/init.kernel.post_boot-kalama.sh;MAKE_COPY_RULE_ONLY|afb0a8d88ce4632cda8031d1f2cadb73ab47bd87
 vendor/bin/init.kernel.post_boot-kalama_3_2_1.sh;MAKE_COPY_RULE_ONLY|a5e4de1d7eff39ccb7357b91da7fb3c25651c41c
 vendor/bin/init.kernel.post_boot-kalama_3_4_0.sh;MAKE_COPY_RULE_ONLY|17337814ea10fd021d4fde857bd0f48be9d714fe
-vendor/bin/init.kernel.post_boot-kalama_default_3_4_1.sh;MAKE_COPY_RULE_ONLY|0d3464644684e8b6810d2c5a8c2b0c2ffb9de4d1
 vendor/bin/init.kernel.post_boot.sh;MAKE_COPY_RULE_ONLY|14cc99e06d820a9987406d0ad5ce19825f2e7362
 vendor/bin/init.mdm.sh;MAKE_COPY_RULE_ONLY|b8778c5ee154871ccbb390204ddd3f8af4cb4aa2
 vendor/bin/init.qcom.coex.sh;MAKE_COPY_RULE_ONLY|c61fd5f9a76284cdf21e496e5bb801aae0230d68
