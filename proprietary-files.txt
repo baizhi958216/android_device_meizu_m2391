@@ -518,7 +518,6 @@ vendor/bin/init.crda.sh;MAKE_COPY_RULE_ONLY|22aa2f5bf92e6574bee4f9ac8986caf358f8
 vendor/bin/init.kernel.post_boot-kalama.sh;MAKE_COPY_RULE_ONLY|afb0a8d88ce4632cda8031d1f2cadb73ab47bd87
 vendor/bin/init.kernel.post_boot-kalama_3_2_1.sh;MAKE_COPY_RULE_ONLY|a5e4de1d7eff39ccb7357b91da7fb3c25651c41c
 vendor/bin/init.kernel.post_boot-kalama_3_4_0.sh;MAKE_COPY_RULE_ONLY|17337814ea10fd021d4fde857bd0f48be9d714fe
-vendor/bin/init.kernel.post_boot-kalama_default_3_4_1.sh;MAKE_COPY_RULE_ONLY|0d3464644684e8b6810d2c5a8c2b0c2ffb9de4d1
 vendor/bin/init.kernel.post_boot.sh;MAKE_COPY_RULE_ONLY|14cc99e06d820a9987406d0ad5ce19825f2e7362
 vendor/bin/init.mdm.sh;MAKE_COPY_RULE_ONLY|b8778c5ee154871ccbb390204ddd3f8af4cb4aa2
 vendor/bin/init.qcom.coex.sh;MAKE_COPY_RULE_ONLY|c61fd5f9a76284cdf21e496e5bb801aae0230d68
@@ -534,7 +533,6 @@ vendor/etc/init/fix.1347671.rc|fc8e300f42c805455c4141a85af8899e5bbc2dbb
 vendor/etc/init/hw/init.qcom.rc|945222d589659309fa6a6d544354494534356380|419363ec0e4dbc3e7d927983fb48f5e8df64483d
 vendor/etc/init/hw/init.qti.kernel.rc|659f22f8d9a5c048ab7a12bf7a98ccb063976bc4
 vendor/etc/init/hw/init.qti.ufs.rc|95eae15b3e1def85866edfe617f1ea737dbbbafd
-vendor/etc/init/hw/init.target.rc|72726de5b0d55a6d31b01af889048ce7606b4ec1
 vendor/etc/init/init.qdmastats.rc|b5cd45247ca956f53bed21d53df14556599d33b6
 vendor/etc/init/tlpd.rc|459836b123db27753cc70c7a02f2bbfa392776ea
 vendor/etc/init/update_erf_partition.rc|07635335ccf617670849f8a83ece948f95beceb6
@@ -1662,7 +1660,6 @@ vendor/etc/perf/perfconfigstore.xml|649b26fabdbadf70215e3e3acc94b6b820415e98
 vendor/etc/perf/powerhint.xml|2184f80132197948a854cc7a5a2925ebea137d77
 vendor/etc/perf/targetavcsysnodesconfigs.xml|46c551fe8b2337558f0f2e613a929a4efa43038f
 vendor/etc/perf/targetconfig.xml|47d1c4c307d56fbb20df6f81d7636dc491658765
-vendor/etc/perf/targetresourceconfigs.xml|0fd85e004741b138a9d1025c89d7f05c8d4b437d
 vendor/etc/perf/targetsysnodesconfigs.xml|03126616aac6e4d3a1203b578aeb86fb8234dec1
 vendor/etc/perf/testcommonresourceconfigs.xml|a2707cfcf9d372742b721d07e0871b17183bea00
 vendor/etc/perf/testtargetresourceconfigs.xml|432ba42b09029f24d50861d7e816321e5419ae91
@@ -2298,7 +2295,6 @@ vendor/bin/hw/vendor.qti.hardware.limits@1.2-service|6252d293f37d4b8838a4a5ef4de
 vendor/bin/thermal-engine-v2|4a82f502f0ee49ef9e012af50d900cbfbc6185c1
 vendor/etc/init/init_thermal-engine-v2.rc|b1947eeb12b3c6c5c5c68d418f5b63c5c1e305b1
 vendor/etc/init/vendor.qti.hardware.limits-service.rc|0fa67b6a3276120b6fb431bec50c82ce23746e8e
-vendor/etc/thermal-engine.conf|e2363804deddc240a32af259bd75d57e0b2ba29a
 vendor/etc/thermal.benchmark.conf|2d24cdc2cf60026da2cb0f7f366646301eb8fd1b
 vendor/etc/thermal.high.conf|93f0982b76e0d6e3875a8f99706facc19a8e4524
 vendor/etc/thermal.low.conf|fe35f2452a4156d5fabefece368006175dd196a3
