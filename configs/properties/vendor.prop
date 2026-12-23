@@ -35,8 +35,8 @@ ro.surface_flinger.supports_background_blur=1
 ro.soc.manufacturer=QTI
 ro.control_privapp_permissions=enforce
 persist.vendor.qcomsysd.enabled=1
-vendor.power.pasr.enabled=true
-vendor.pasr.activemode.enabled=true
+vendor.power.pasr.enabled=false
+vendor.pasr.activemode.enabled=false
 # persist.backup.ntpServer is typed default_prop, which vendor_init can never be
 # granted (`neverallow { domain -init } default_prop:property_service set`).
 # Moved to configs/properties/system.prop, which init loads in its own domain.
@@ -117,8 +117,8 @@ vendor.audio.use.sw.alac.decoder=true
 vendor.audio.use.sw.ape.decoder=true
 vendor.audio.use.sw.mpegh.decoder=true
 vendor.audio.hw.aac.encoder=false
-audio.sys.noisy.broadcast.delay=600
-audio.sys.offload.pstimeout.secs=3
+# audio.sys.noisy.broadcast.delay and audio.sys.offload.pstimeout.secs are
+# typed default_prop (forbidden to vendor_init); moved to configs/properties/system.prop.
 ro.af.client_heap_size_kbyte=7168
 vendor.audio_hal.in_period_size=144
 vendor.audio_hal.period_multiplier=3
@@ -223,7 +223,7 @@ ro.camera.enableCamera1MaxZsl=1
 ro.vendor.camera.no_vts=1
 drm.service.enabled=true
 vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
-persist.demo.hdmirotationlock=false
+# persist.demo.hdmirotationlock is typed default_prop; moved to configs/properties/system.prop.
 persist.sys.sf.color_saturation=1.0
 persist.sys.sf.color_mode=0
 debug.sf.hw=0
