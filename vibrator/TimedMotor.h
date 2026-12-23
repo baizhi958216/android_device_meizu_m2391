@@ -69,7 +69,7 @@ public:
         if (taps.empty() || taps.size() > 64) return false;
         for (const auto& tap : taps) {
             if (tap.delayMs < 0 || tap.delayMs > 1000 || tap.durationMs < 0 ||
-                tap.level < 0 || tap.level > 2 || tap.gain < 0 || tap.gain > 128) return false;
+                tap.level < -1 || tap.level > 2 || tap.gain < 0 || tap.gain > 128) return false;
         }
         std::lock_guard<std::mutex> lock(mutex_);
         ++generation_;
@@ -116,7 +116,17 @@ private:
         const auto& tap = taps_[tapIndex_];
         if (tap.gain == 0) {
             if (!stopHardware()) return false;
+            continuous_ = false;
+        } else if (tap.level < 0) {
+            active_ = true;
+            continuous_ = true;
+            if (!writer_("ram_loop", std::to_string(tap.gain)) ||
+                !writer_("gain", std::to_string(tap.gain))) return false;
         } else {
+            if (continuous_) {
+                stopHardware();
+                continuous_ = false;
+            }
             active_ = true;
             if (!writer_("set_mback", std::to_string(tap.level) + " 1") ||
                 !writer_("gain", std::to_string(tap.gain))) return false;
@@ -129,7 +139,10 @@ private:
         if (!active_) return true;
         // Drain queued RAM starts before stopping, including a failed start.
         const bool stopped = writer_("enable", "0");
-        if (stopped) active_ = false;
+        if (stopped) {
+            active_ = false;
+            continuous_ = false;
+        }
         return stopped;
     }
     void loop() {
