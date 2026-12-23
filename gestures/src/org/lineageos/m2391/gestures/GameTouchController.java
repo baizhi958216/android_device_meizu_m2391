@@ -100,7 +100,10 @@ final class GameTouchController {
             return false;
         }
         String packageName = task.topActivity.getPackageName();
-        if (GameTouchApps.read(mResolver, ActivityManager.getCurrentUser()).contains(packageName)) {
+        int currentUser = ActivityManager.getCurrentUser();
+        if (GameTouchApps.read(mResolver, task.userId).contains(packageName)
+                || (task.userId != currentUser
+                        && GameTouchApps.read(mResolver, currentUser).contains(packageName))) {
             return true;
         }
         try {
