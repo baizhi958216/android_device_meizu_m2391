@@ -582,20 +582,19 @@ ndk::ScopedAStatus FaceSession::removeEnrollments(const std::vector<int32_t>& en
 
 ndk::ScopedAStatus FaceSession::getFeatures() {
     std::lock_guard<std::mutex> lock(mMutex);
-    // Vendor face HIDL getFeature/setFeature are stubs, while stapp64
-    // enforces eye-open attention checks natively during authentication.
-    mCb->onFeaturesRetrieved({Feature::REQUIRE_ATTENTION});
+    // Vendor face HIDL getFeature() returns Status::ILLEGAL_ARGUMENT and
+    // setFeature() is a no-op stub; stapp64 does not expose toggleable
+    // attention/diversity features. Report UNABLE_TO_PROCESS so
+    // FaceGetFeatureClient signals success=false and Settings disables the
+    // attention toggle instead of exposing an interactive switch that fails.
+    mCb->onError(Error::UNABLE_TO_PROCESS, 0);
     return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus FaceSession::setFeature(
-        const keymaster::HardwareAuthToken& /*hat*/, Feature feature, bool enabled) {
+        const keymaster::HardwareAuthToken& /*hat*/, Feature /*feature*/, bool /*enabled*/) {
     std::lock_guard<std::mutex> lock(mMutex);
-    if (feature == Feature::REQUIRE_ATTENTION && enabled) {
-        mCb->onFeatureSet(feature);
-    } else {
-        mCb->onError(Error::UNABLE_TO_PROCESS, 0);
-    }
+    mCb->onError(Error::UNABLE_TO_PROCESS, 0);
     return ndk::ScopedAStatus::ok();
 }
 

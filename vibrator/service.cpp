@@ -8,9 +8,10 @@
 #include <android/log.h>
 #include <cerrno>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
-#include <cstdio>
 #include <unistd.h>
 
 using namespace aidl::android::hardware::vibrator;
@@ -47,7 +48,7 @@ static int readRamIndex() {
 
 static bool writeNode(const char* node, const std::string& value) {
     if (strcmp(node, "ram_loop") == 0) {
-        return RamLoop::start(writeRawNode, readRamIndex, std::stoi(value));
+        return RamLoop::start(writeRawNode, readRamIndex, std::atoi(value.c_str()));
     }
     return writeRawNode(node, value);
 }
@@ -73,6 +74,20 @@ public:
         *duration = 0;
         if (strength != EffectStrength::LIGHT && strength != EffectStrength::MEDIUM &&
             strength != EffectStrength::STRONG) return Status::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+        const float scale = strength == EffectStrength::LIGHT ? 0.5f : 1.0f;
+        if (effect == Effect::DOUBLE_CLICK) {
+            const int firstLevel = strength == EffectStrength::LIGHT ? 0 : 1;
+            const int secondLevel = strength == EffectStrength::LIGHT ? 1 : 2;
+            const int firstGain = static_cast<int>(112 * scale);
+            const int secondGain = static_cast<int>(128 * scale);
+            std::vector<TimedMotor::Tap> taps = {
+                {0, kTapDurationMs, firstLevel, firstGain},
+                {kDoubleClickGapMs, kTapDurationMs, secondLevel, secondGain},
+            };
+            if (!motor_.compose(std::move(taps), completion(callback))) return failure();
+            *duration = kTapDurationMs + kDoubleClickGapMs + kTapDurationMs;
+            return Status::ok();
+        }
         int level;
         int baseGain;
         switch (effect) {
@@ -82,23 +97,28 @@ public:
                 baseGain = 128;
                 break;
             case Effect::HEAVY_CLICK: level = 2; baseGain = 128; break;
+            case Effect::THUD: level = 2; baseGain = 128; break;
+            case Effect::POP: level = 1; baseGain = 112; break;
             case Effect::TICK: level = 0; baseGain = 128; break;
             case Effect::TEXTURE_TICK: level = 0; baseGain = 64; break;
             default: return unsupported();
         }
-        const float scale = strength == EffectStrength::LIGHT ? 0.5f : 1.0f;
         const int gain = static_cast<int>(baseGain * scale);
         if (!motor_.play(kTapDurationMs, level, gain, completion(callback))) return failure();
         *duration = kTapDurationMs;
         return Status::ok();
     }
     Status getSupportedEffects(std::vector<Effect>* result) override {
-        *result = {Effect::CLICK, Effect::TICK, Effect::TEXTURE_TICK, Effect::HEAVY_CLICK};
+        *result = {Effect::CLICK, Effect::DOUBLE_CLICK, Effect::TICK, Effect::THUD,
+                   Effect::POP, Effect::HEAVY_CLICK, Effect::TEXTURE_TICK};
         return Status::ok();
     }
     Status getSupportedPrimitives(std::vector<CompositePrimitive>* result) override {
         *result = {CompositePrimitive::NOOP, CompositePrimitive::CLICK,
-                   CompositePrimitive::LIGHT_TICK, CompositePrimitive::LOW_TICK};
+                   CompositePrimitive::THUD, CompositePrimitive::SPIN,
+                   CompositePrimitive::QUICK_RISE, CompositePrimitive::SLOW_RISE,
+                   CompositePrimitive::QUICK_FALL, CompositePrimitive::LIGHT_TICK,
+                   CompositePrimitive::LOW_TICK};
         return Status::ok();
     }
     Status getSupportedAlwaysOnEffects(std::vector<Effect>* result) override {
@@ -117,11 +137,24 @@ public:
     Status getCompositionSizeMax(int32_t* result) override { *result = 64; return Status::ok(); }
     Status getPrimitiveDuration(CompositePrimitive primitive, int32_t* result) override {
         *result = 0;
-        if (primitive == CompositePrimitive::NOOP) return Status::ok();
-        if (primitive != CompositePrimitive::CLICK && primitive != CompositePrimitive::LIGHT_TICK &&
-            primitive != CompositePrimitive::LOW_TICK) return unsupported();
-        *result = kTapDurationMs;
-        return Status::ok();
+        switch (primitive) {
+            case CompositePrimitive::NOOP:
+                return Status::ok();
+            case CompositePrimitive::SLOW_RISE:
+                *result = kSlowRiseDurationMs;
+                return Status::ok();
+            case CompositePrimitive::CLICK:
+            case CompositePrimitive::THUD:
+            case CompositePrimitive::SPIN:
+            case CompositePrimitive::QUICK_RISE:
+            case CompositePrimitive::QUICK_FALL:
+            case CompositePrimitive::LIGHT_TICK:
+            case CompositePrimitive::LOW_TICK:
+                *result = kTapDurationMs;
+                return Status::ok();
+            default:
+                return unsupported();
+        }
     }
     Status compose(const std::vector<CompositeEffect>& effects,
                    const std::shared_ptr<IVibratorCallback>& callback) override {
@@ -134,16 +167,23 @@ public:
                 return Status::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
             int level = 0;
             int baseGain;
+            int durationMs = kTapDurationMs;
             switch (effect.primitive) {
-                case CompositePrimitive::NOOP: baseGain = 0; break;
+                case CompositePrimitive::NOOP: baseGain = 0; durationMs = 0; break;
                 case CompositePrimitive::CLICK: level = 1; baseGain = 128; break;
+                case CompositePrimitive::THUD: level = 2; baseGain = 128; break;
+                case CompositePrimitive::SPIN: level = 0; baseGain = 104; break;
+                case CompositePrimitive::QUICK_RISE: level = 1; baseGain = 116; break;
+                case CompositePrimitive::SLOW_RISE:
+                    level = -1; baseGain = 104; durationMs = kSlowRiseDurationMs; break;
+                case CompositePrimitive::QUICK_FALL: level = 2; baseGain = 112; break;
                 case CompositePrimitive::LIGHT_TICK: baseGain = 96; break;
                 case CompositePrimitive::LOW_TICK: baseGain = 64; break;
                 default: return unsupported();
             }
             const int gain = effect.scale == 0.0f || baseGain == 0 ? 0 :
                              std::max(1, static_cast<int>(baseGain * effect.scale + 0.5f));
-            taps.push_back({effect.delayMs, baseGain == 0 ? 0 : kTapDurationMs, level, gain});
+            taps.push_back({effect.delayMs, baseGain == 0 ? 0 : durationMs, level, gain});
         }
         return motor_.compose(std::move(taps), completion(callback)) ? Status::ok() : failure();
     }
@@ -161,6 +201,8 @@ public:
 private:
     // Finite mBack effects retain their own tail; timed envelopes use RAM 19.
     static constexpr int kTapDurationMs = 15;
+    static constexpr int kDoubleClickGapMs = 85;
+    static constexpr int kSlowRiseDurationMs = 35;
     static Status unsupported() { return Status::fromExceptionCode(EX_UNSUPPORTED_OPERATION); }
     static Status failure() { return Status::fromServiceSpecificError(EIO); }
     static std::function<void()> completion(const std::shared_ptr<IVibratorCallback>& callback) {

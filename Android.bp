@@ -192,13 +192,6 @@ override_android_app {
     overrides: ["CarrierSettings"],
 }
 
-prebuilt_overlay {
-    name: "m2391_CarrierConfigResCommon",
-    product_specific: true,
-    src: ":m2391_carrier_config_blob",
-    filename: "CarrierConfigResCommon_Sys.apk",
-}
-
 // Bridge modem call-state parameters into the Qualcomm Audio HAL.
 android_app_import {
     name: "QtiTelephonyService",
