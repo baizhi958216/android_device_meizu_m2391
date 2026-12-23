@@ -11,4 +11,9 @@ allow fix_1347671 vendor_shell_exec:file rx_file_perms;
 get_prop(fix_1347671, vendor_tee_listener_prop)
 get_prop(fix_1347671, vendor_fix_1347671_prop)
 
+# fix.1347671 runs rkp_factory_extraction_tool for KeyMint RKP using ro.vendor.serialno;
+# silence its harmless probes on restricted ro.serialno and DRM RKP factories.
+dontaudit fix_1347671 serialno_prop:file r_file_perms;
+dontaudit fix_1347671 hal_drm_service:service_manager find;
+
 binder_use(fix_1347671)
