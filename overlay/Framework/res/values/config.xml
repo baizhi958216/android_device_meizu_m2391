@@ -98,4 +98,33 @@
 
     <!-- Enable AOSP Wi-Fi Display (Miracast) support. -->
     <bool name="config_enableWifiDisplay">true</bool>
+
+    <!-- Physical dual-SIM tray hot-swaps cleanly without rebooting. -->
+    <bool name="config_hotswapCapable">true</bool>
+
+    <!-- Restore AOSP data usage / over-limit intents overridden to nonexistent
+         com.meizu.safe components by FrameworksResCommon_Vendor_Mz.apk. -->
+    <string name="config_dataUsageSummaryComponent" translatable="false">com.android.settings/com.android.settings.Settings$DataUsageSummaryActivity</string>
+    <string name="config_networkOverLimitComponent" translatable="false">com.android.systemui/com.android.systemui.net.NetworkOverLimitActivity</string>
+
+    <!-- Expose AOSP Natural (0), Boosted (1), Saturated (2), and Adaptive (3)
+         color modes. SurfaceFlinger advertises NATIVE/SRGB/DISPLAY_P3 and
+         panel QDCM provides both COLORIMETRIC (0) and ENHANCE (1) intents. -->
+    <integer-array name="config_availableColorModes" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </integer-array>
+
+    <!-- Override FrameworksResTarget_Vendor.apk's pinner list to drop
+         nonexistent boot-QPerformance.oat, boot-UxPerformance.oat, and
+         /vendor/lib64/libhwui.so while keeping valid pinned files. -->
+    <string-array name="config_defaultPinnerServiceFiles" translatable="false">
+        <item>/system/framework/framework.jar</item>
+        <item>/system/framework/services.jar</item>
+        <item>/apex/com.android.media/javalib/updatable-media.jar</item>
+        <item>/vendor/lib64/libllvm-qgl.so</item>
+        <item>/vendor/lib64/libllvm-glnext.so</item>
+    </string-array>
 </resources>

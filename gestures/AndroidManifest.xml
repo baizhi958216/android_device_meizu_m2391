@@ -13,6 +13,7 @@
         android:name=".GestureApplication"
         android:label="M2391 Gestures"
         android:allowBackup="false"
+        android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true"
         android:persistent="true">
         <activity android:name=".LiftToWakeSettings"

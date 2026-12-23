@@ -63,6 +63,8 @@ get_prop(platform_app, vendor_goodix_fingerprint_prop)
 get_prop(platform_app, vendor_arcsoft_fingerprint_prop)
 allow platform_app hal_fingerprint_hwservice:hwservice_manager { find };
 allow platform_app vendor_qfp-daemon:binder { call transfer };
+# Android 17 runs targetSdk<=36 platform apps (including QFingerprintService) in platform_app_36.
+hal_client_domain(platform_app_36, hal_fingerprint)
 allow platform_app hal_ifaa_hwservice:hwservice_manager { find };
 allow platform_app hal_ifaa_default:binder { call transfer };
 get_prop(platform_app, vendor_ifaa_prop)
@@ -159,6 +161,7 @@ allow hal_camera_default vendor_persist_dtof_file:dir { search };
 allow hal_camera_default vendor_persist_dtof_file:file r_file_perms;
 allow hal_camera_default st_dtof_device:chr_file { ioctl read write open };
 allow hal_health_default sysfs_wireless_charger:file rw_file_perms;
+get_prop(hal_health_default, vendor_soc_name_prop)
 allow hal_uwb_default uwb_device:chr_file rw_file_perms;
 allow hal_uwb_default uwb_vendor_data_file:dir create_dir_perms;
 allow hal_uwb_default uwb_vendor_data_file:file create_file_perms;
@@ -170,8 +173,18 @@ allow hal_uwb_default proc_mz_info:file r_file_perms;
 set_prop(vendor_qti_init_shell, vendor_ssr_prop)
 allow vendor_qti_init_shell sysfs_cnss_recovery:file rw_file_perms;
 # Linux 6.18 enforces netlink_route_socket nlmsg xperms for RTM_GETLINK (0x12) and RTM_GETADDR (0x16).
+# Both base nlmsg permission and allowxperm are required when netlink_xperm=1.
+allow vendor_dlsc self:netlink_route_socket nlmsg;
 allowxperm vendor_dlsc self:netlink_route_socket nlmsg { 0x12 };
+allow hal_tetheroffload_default self:netlink_route_socket nlmsg;
 allowxperm hal_tetheroffload_default self:netlink_route_socket nlmsg { 0x12 0x16 };
+# Linux 6.18 direct kernel firmware loading checks system:firmware_load on firmware_class.path targets.
+allow kernel { vendor_firmware_file vendor_configs_file }:system firmware_load;
+# Boot HAL stats A/B dtbo_a/dtbo_b block devices (labeled dtbo_block_device by system_ext file_contexts).
+allow hal_bootctl_default dtbo_block_device:blk_file getattr;
+# Silence benign vold mount-table scans on vendor QMCS (neverallowed to coredomain) and /mnt/product.
+dontaudit vold vendor_qmcs_file:dir read;
+dontaudit vold mnt_product_file:dir search;
 # init.qcom.post_boot.sh publishes the board camera identifier from soc0.
 set_prop(vendor_qti_init_shell, vendor_meizu_camera_id_prop)
 get_prop(hal_camera_default, vendor_meizu_camera_id_prop)
