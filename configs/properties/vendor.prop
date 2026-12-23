@@ -312,3 +312,7 @@ ro.vendor.meizu.build.spt=0
 ro.vendor.meizu.carrier.model=M391Q
 ro.vndk.version=33
 ro.virtual_ab.compression.xor.enabled=false
+
+# Meizu's thermal-engine-v2 reads this property into a non-NULL stack buffer
+# and passes "" to fopen() when unset instead of falling back to the default.
+persist.vendor.thermal.config=/vendor/etc/thermal-engine.conf
