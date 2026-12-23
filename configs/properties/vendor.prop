@@ -35,8 +35,8 @@ ro.surface_flinger.supports_background_blur=1
 ro.soc.manufacturer=QTI
 ro.control_privapp_permissions=enforce
 persist.vendor.qcomsysd.enabled=1
-vendor.power.pasr.enabled=true
-vendor.pasr.activemode.enabled=true
+vendor.power.pasr.enabled=false
+vendor.pasr.activemode.enabled=false
 # persist.backup.ntpServer is typed default_prop, which vendor_init can never be
 # granted (`neverallow { domain -init } default_prop:property_service set`).
 # Moved to configs/properties/system.prop, which init loads in its own domain.
@@ -117,8 +117,8 @@ vendor.audio.use.sw.alac.decoder=true
 vendor.audio.use.sw.ape.decoder=true
 vendor.audio.use.sw.mpegh.decoder=true
 vendor.audio.hw.aac.encoder=false
-audio.sys.noisy.broadcast.delay=600
-audio.sys.offload.pstimeout.secs=3
+# audio.sys.noisy.broadcast.delay and audio.sys.offload.pstimeout.secs are
+# typed default_prop (forbidden to vendor_init); moved to configs/properties/system.prop.
 ro.af.client_heap_size_kbyte=7168
 vendor.audio_hal.in_period_size=144
 vendor.audio_hal.period_multiplier=3
@@ -195,23 +195,35 @@ persist.vendor.qcom.bluetooth.scram.enabled=false
 persist.vendor.qcom.bluetooth.aac_vbr_ctl.enabled=true
 persist.vendor.qcom.bluetooth.aptxadaptiver2_1_support=true
 persist.sys.fflag.override.settings_bluetooth_hearing_aid=true
-# Classic audio profiles default to disabled when their properties are absent.
+# Enable standard Bluetooth profiles; omitted properties default to false.
 bluetooth.profile.a2dp.source.enabled=true
-bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.asha.central.enabled=true
 bluetooth.profile.avrcp.target.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.gatt.enabled=true
+bluetooth.profile.hfp.ag.enabled=true
+bluetooth.profile.hid.device.enabled=true
+bluetooth.profile.hid.host.enabled=true
+bluetooth.profile.map.server.enabled=true
+bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.pbap.server.enabled=true
+bluetooth.profile.sap.server.enabled=true
+# LE Audio profiles remain disabled together (no orphaned MCP/CCP GATT servers).
 bluetooth.profile.bap.broadcast.assist.enabled=false
 bluetooth.profile.bap.broadcast.source.enabled=false
 bluetooth.profile.bap.unicast.client.enabled=false
 bluetooth.profile.vcp.controller.enabled=false
 bluetooth.profile.csip.set_coordinator.enabled=false
-bluetooth.profile.mcp.server.enabled=true
-bluetooth.profile.ccp.server.enabled=true
+bluetooth.profile.mcp.server.enabled=false
+bluetooth.profile.ccp.server.enabled=false
 camera.disable_zsl_mode=1
 ro.camera.enableCamera1MaxZsl=1
 ro.vendor.camera.no_vts=1
 drm.service.enabled=true
 vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
-persist.demo.hdmirotationlock=false
+# persist.demo.hdmirotationlock is typed default_prop; moved to configs/properties/system.prop.
 persist.sys.sf.color_saturation=1.0
 persist.sys.sf.color_mode=0
 debug.sf.hw=0
@@ -300,3 +312,7 @@ ro.vendor.meizu.build.spt=0
 ro.vendor.meizu.carrier.model=M391Q
 ro.vndk.version=33
 ro.virtual_ab.compression.xor.enabled=false
+
+# Meizu's thermal-engine-v2 reads this property into a non-NULL stack buffer
+# and passes "" to fopen() when unset instead of falling back to the default.
+persist.vendor.thermal.config=/vendor/etc/thermal-engine.conf

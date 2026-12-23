@@ -524,7 +524,6 @@ vendor/bin/init.qcom.coex.sh;MAKE_COPY_RULE_ONLY|c61fd5f9a76284cdf21e496e5bb801a
 vendor/bin/init.qcom.early_boot.sh;MAKE_COPY_RULE_ONLY|2d7caeeddf1cf5ad37eb673cea7f5b3b6c15df82
 vendor/bin/init.qcom.efs.sync.sh;MAKE_COPY_RULE_ONLY|9f37b12215a18fc2fd8b4cbdded24f4d83fc3b70
 vendor/bin/init.qcom.sdio.sh;MAKE_COPY_RULE_ONLY|3da734396761807eef7334b335b5d8f855920e89
-vendor/bin/init.qcom.sh;MAKE_COPY_RULE_ONLY|faed40b9140de5489fe3dee69d161a67407c8bc7
 vendor/bin/init.qti.kernel.debug.sh;MAKE_COPY_RULE_ONLY|26aff2abea0be63ce83aea54a983577c20ac2058
 vendor/bin/init.qti.kernel.early_debug.sh;MAKE_COPY_RULE_ONLY|baf03dfd336156675e05f1946b708261e53857c7
 vendor/etc/init/dcfd.rc|3967db6874cd78df49ad378dc9685d37beda4539
@@ -902,12 +901,10 @@ vendor/lib64/libmzfactory.so|d3dfb4779e3759d7a2f529958d3b514454a35b69
 system/app/IFAAService/IFAAService.apk;EXTRACT_ONLY;FILEGROUP=m2391_ifaa_service_apk|02601e0102233e1006ed555ba3bcb54f72f11e08
 
 # Fingerprint
-vendor/app/QFingerprintService/QFingerprintService.apk;PRESIGNED|8c42293ce10d22a67ea3312db94ae0b814e0983e
 vendor/bin/hw/qfp-daemon|d87f9b8b5937b7d4153e3956dbb365091914708b
 vendor/bin/qguard|817f60a174e9a806b2176c3dfcf351038b05a017|fd36866ba862fb2d0002cadd8991cdc5604726ce
 vendor/etc/init/qfp-daemon.rc|4bab1e82afc7d15db7cffb32ab96714290931e6e|a06e3422a9573967337642581767878ab6b4f65b
 vendor/etc/init/qguard.rc|245d7a6c19f61cb99a84f961e7a230a84f80879a
-vendor/etc/permissions/qti_fingerprint_interface.xml|226663934ad3c3c439629e7c10e9cab361fcce77
 vendor/etc/qguard.json|71e484509d1370e825c1ce85bdb4067f3ce4915a
 vendor/etc/qti_fp/dm_ai/dmai_config.txt|da39a3ee5e6b4b0d3255bfef95601890afd80709
 vendor/etc/qti_fp/qfp_config.txt|54f866d42f7c4eaeed5b6b60a573884fad737363
@@ -1195,7 +1192,6 @@ vendor/firmware/tiktap_params.bin|366403c6b8bf5ce42e00f7417b0d070cfb5e2b20
 vendor/firmware/tiktap_wave.bin|42c947cc90b8b2584c352c5decb2534120507b29
 
 # IMS
-product/overlay/CarrierConfigResCommon_Sys.apk;EXTRACT_ONLY;FILEGROUP=m2391_carrier_config_blob|083225871112f023cd267c01f617359ade760556
 # Android 16 modem/audio bridge, with the QSSI self-overlay gate removed.
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk;EXTRACT_ONLY;FILEGROUP=m2391_qti_telephony_service_apk|24039dbcb7c28a5dc391d86fab8de6468e615bdf|de90d9c66893ad6d856d6ef690a026c1189dc9ef
 system_ext/lib/lib-imsvideocodec.so|f7c101f27609b3ba4f173ec7dcb0d4845244ec75
@@ -1433,7 +1429,6 @@ vendor/overlay/WifiResTarget.apk;EXTRACT_ONLY;FILEGROUP=m2391_WifiResTarget_blob
 vendor/overlay/WifiResTarget_spf.apk;EXTRACT_ONLY;FILEGROUP=m2391_WifiResTarget_spf_blob|1b7cdfa23c671a75e0d6db0aa1d91b1bb5bc42b1
 
 # Memory and storage
-vendor/app/pasrservice/pasrservice.apk;PRESIGNED|79eae010d1bbe571f0ad33556629bdd059d5d102
 vendor/bin/hw/pasrknob|f6ef679a8108e77f8e03cf33decb18df13a81b1b
 vendor/bin/hw/vendor.qti.memory.pasrmanager@1.0-service|ce93c02f76384c4665e6b2928e288917a8529112
 vendor/bin/image_update|b9f2355663169e0b18fb3170db23b87945c130dc
@@ -1619,7 +1614,6 @@ vendor/lib64/vendor.nxp.hardware.nfc@2.0.so|000156f6c783c25159300205f7cb50df4426
 vendor/bin/hw/vendor.qti.hardware.iop@2.0-service|d00c7960897e1adcde96659dbc8d9802d2d3726a
 vendor/bin/hw/vendor.qti.hardware.perf-hal-service|37743bb444385eaa269e90c1add93c29dbe3164a
 vendor/bin/init.qcom.class_core.sh;MAKE_COPY_RULE_ONLY|d1cc3f7b323d59cc1cff530ebbf9231b52256b8f
-vendor/bin/init.qcom.post_boot.sh;MAKE_COPY_RULE_ONLY|d67b62f5e294fedc72aad1d6adfdcdaa7b958027
 vendor/bin/init.qti.kernel.sh;MAKE_COPY_RULE_ONLY|1c17e31a8edfc0b188802d280af9a85038f96b60
 vendor/bin/init.qti.qcv.sh;MAKE_COPY_RULE_ONLY|b23fbc04ad449f64cbaa6c336a0d11ad47359edc
 vendor/bin/msm_irqbalance|375e45a35fede8f99bd1848adee573e1361eab3c
@@ -2099,7 +2093,6 @@ vendor/etc/permissions/sku_kalama/android.hardware.sensor.light.xml|a397c2d0e993
 vendor/etc/permissions/sku_kalama/android.hardware.sensor.proximity.xml|22be137f21b1938422b8e4596bd12c9dd826c5f9
 vendor/etc/permissions/sku_kalama/android.hardware.sensor.stepcounter.xml|e609865d5e073212efc2e9db8dc66c7e55024d6b
 vendor/etc/permissions/sku_kalama/android.hardware.sensor.stepdetector.xml|2ec3c74d7cb77d3556f704f4c3a6800b06469efb
-vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml|f4884c1776c9f77c24bfce853fe22627ea4b7f79
 vendor/etc/seccomp_policy/qsap_sensors.policy|5fc84dffaefe77f69dce739200c5b3aa3b02e60a
 vendor/etc/sensors/config/json.lst|42045397d407d9b22514fde8b846f953fa46875f
 vendor/etc/sensors/config/kailua_ak991x_0.json|acde18e9009b1e4d8dcebc36e4dcdbdbdacef0cc

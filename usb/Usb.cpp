@@ -27,6 +27,7 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <android/binder_manager.h>
@@ -70,6 +71,7 @@ namespace hardware {
 namespace usb {
 
 using ::android::base::GetProperty;
+using ::android::base::ParseInt;
 using ::android::base::ReadFileToString;
 using ::android::base::SetProperty;
 using ::android::base::Trim;
@@ -413,7 +415,14 @@ static bool isDisplayOff(void) {
     return false;
   }
 
-  if (std::stoi(brightness) > 0) return false;
+  int val = 0;
+  std::string trimmed = Trim(brightness);
+  if (!ParseInt(trimmed, &val)) {
+    ALOGE("isDisplayOff: Failed to parse brightness '%s'", trimmed.c_str());
+    return false;
+  }
+
+  if (val > 0) return false;
 
   return true;
 }
@@ -1229,7 +1238,19 @@ static int getDeviceInterfaceClass(const std::string &devicePath,
                          &bInterfaceClass);
   if (!ret || bInterfaceClass.length() == 0) return -1;
 
-  return std::stoi(bInterfaceClass, 0, 16);
+  std::string trimmed = Trim(bInterfaceClass);
+  if (trimmed.empty()) return -1;
+
+  std::string hex = (trimmed.rfind("0x", 0) == 0 || trimmed.rfind("0X", 0) == 0)
+                        ? trimmed
+                        : "0x" + trimmed;
+  int ifaceClass = -1;
+  if (!ParseInt(hex, &ifaceClass)) {
+    ALOGE("getDeviceInterfaceClass: Failed to parse '%s'", trimmed.c_str());
+    return -1;
+  }
+
+  return ifaceClass;
 }
 
 /*

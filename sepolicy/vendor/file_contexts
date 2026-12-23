@@ -22,12 +22,10 @@
 /data/vendor/videofilter(/.*)?    u:object_r:videofilter_data_file:s0
 /mnt/vendor/persist/fp_data(/.*)?                                         u:object_r:persist_fingerprint_file:s0
 /dev/block/platform/soc/1d84000.ufshc/by-name/erf u:object_r:vendor_ufs_erf_partition_device:s0
+/dev/block/platform/soc/1d84000\.ufshc/by-name/logo_[ab] u:object_r:vendor_custom_ab_block_device:s0
 /sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/994000.i2c(/.*)?  u:object_r:vib_strength_sysfs:s0
-/sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/994000.i2c/i2c-3/3-005a/rtp     u:object_r:vib_strength_sysfs:s0
 /sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/990000.i2c/i2c-2/2-0072/sleep          u:object_r:ndt_sysfs:s0
 /sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/990000.i2c/i2c-1/1-0072/sleep          u:object_r:ndt_sysfs:s0
-/sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/994000.i2c/i2c-3/3-005a/on_off  u:object_r:vib_strength_sysfs:s0
-/sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/994000.i2c/i2c-3/3-005a/set_rtp u:object_r:vib_strength_sysfs:s0
 /sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/990000.i2c/i2c-2/2-0072/cs_gpio        u:object_r:ndt_sysfs:s0
 /sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/990000.i2c/i2c-2/2-0072/fw_info        u:object_r:ndt_sysfs:s0
 /sys/devices/platform/soc/9c0000.qcom,qupv3_i2c_geni_se/990000.i2c/i2c-1/1-0072/cs_gpio        u:object_r:ndt_sysfs:s0
