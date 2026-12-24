@@ -257,8 +257,9 @@ debug.sf.late.sf.duration=10500000
 vendor.display.enable_async_vds_creation=1
 vendor.display.enable_rounded_corner=1
 vendor.display.disable_3d_adaptive_tm=1
-# Preserve SDR luminance when HDR layers raise the panel backlight.
-vendor.display.disable_sdr_dimming=0
+# Match stock Flyme 12.7: no backlight_calib XML exists for the Samsung E6 panel,
+# so enabling SDM SDR dimming causes calc_sdrBrightRatio() failures on HDR/P3 transitions.
+vendor.display.disable_sdr_dimming=1
 vendor.display.enable_rc_support=1
 vendor.display.disable_sdr_histogram=1
 vendor.display.enable_hdr10_gpu_target=1

@@ -2285,7 +2285,7 @@ vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so|d296a4d5b06065a8cd426ef
 
 # Thermal and limits
 vendor/bin/hw/vendor.qti.hardware.limits@1.2-service|6252d293f37d4b8838a4a5ef4de3338811997550
-vendor/bin/thermal-engine-v2|4a82f502f0ee49ef9e012af50d900cbfbc6185c1
+vendor/bin/thermal-engine-v2|4a82f502f0ee49ef9e012af50d900cbfbc6185c1|54af62e1b7ed2c507de7b2aaa48955f29ca7955f
 vendor/etc/init/init_thermal-engine-v2.rc|b1947eeb12b3c6c5c5c68d418f5b63c5c1e305b1
 vendor/etc/init/vendor.qti.hardware.limits-service.rc|0fa67b6a3276120b6fb431bec50c82ce23746e8e
 vendor/etc/thermal.benchmark.conf|2d24cdc2cf60026da2cb0f7f366646301eb8fd1b
