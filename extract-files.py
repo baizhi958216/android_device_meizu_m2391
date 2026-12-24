@@ -92,6 +92,14 @@ module = ExtractUtilsModule(
         # Audio/modem bridge has the same QSSI self-overlay gate.
         'system_ext/app/QtiTelephonyService/QtiTelephonyService.apk':
             blob_fixup().call(remove_ims_overlay),
+        # On Linux 6.18 physical_package_id returns 0 for all 8 CPUs while
+        # cluster_id returns 0/1/2. Read cluster_id directly so thermal-engine-v2
+        # registers cpu-cluster1 and cpu-cluster2 as cpufreq devices instead of
+        # writing raw kHz values to generic cooling_device cur_state.
+        'vendor/bin/thermal-engine-v2': blob_fixup().binary_regex_replace(
+            rb'/sys/devices/system/cpu/cpu%d/topology/physical_package_id\x00',
+            b'/sys/devices/system/cpu/cpu%d/topology/cluster_id\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',
+        ),
         # EEPROM pair verification needs the real bootloader PSN. Expose it
         # through a camera-owned vendor property instead of default_prop.
         'vendor/lib64/hw/camera.qcom.so': blob_fixup().binary_regex_replace(
