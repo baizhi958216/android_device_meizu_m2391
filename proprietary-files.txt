@@ -964,7 +964,7 @@ vendor/lib64/vendor.qti.gnss-V5-ndk.so
 vendor/lib64/vendor.qti.gnss-service.so
 
 # Graphics - Adreno and Vulkan
-vendor/app/com.qualcomm.qti.gpudrivers.kalama.api33/com.qualcomm.qti.gpudrivers.kalama.api33.apk;PRESIGNED
+vendor/app/com.qualcomm.qti.gpudrivers.kalama.api33/com.qualcomm.qti.gpudrivers.kalama.api33.apk
 vendor/lib/egl/eglSubDriverAndroid.so
 vendor/lib/egl/libEGL_adreno.so
 vendor/lib/egl/libGLESv1_CM_adreno.so
@@ -1348,9 +1348,9 @@ vendor/lib64/libpasrutils.so
 vendor/lib64/vendor.qti.power.pasrmanager@1.0.so
 
 # Networking - CNE
-vendor/app/CACertService/CACertService.apk;PRESIGNED
-vendor/app/CneApp/CneApp.apk;PRESIGNED
-vendor/app/IWlanService/IWlanService.apk;PRESIGNED
+vendor/app/CACertService/CACertService.apk
+vendor/app/CneApp/CneApp.apk;REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink
+vendor/app/IWlanService/IWlanService.apk
 vendor/bin/cnd
 vendor/etc/cne/mwqem.conf
 vendor/etc/cne/profileMwqem.xml
@@ -1599,7 +1599,7 @@ vendor/lib64/vendor.qti.qspmhal@1.0-impl.so
 vendor/lib64/vendor.qti.qspmhal@1.0.so
 
 # Power and charging
-vendor/app/powermodule_java/powermodule_java.apk;PRESIGNED
+vendor/app/powermodule_java/powermodule_java.apk
 vendor/bin/battery_stats
 vendor/bin/fan_service
 vendor/bin/hw/vendor.meizu.hardware.meizu_charging@1.0-service
@@ -1804,7 +1804,7 @@ vendor/lib64/vendor.qti.hardware.radio.uim_remote_client@1.2.so
 vendor/lib64/vendor.qti.hardware.radio.uim_remote_server@1.0.so
 
 # Secure element
-vendor/app/EidService/EidService.apk;PRESIGNED
+vendor/app/EidService/EidService.apk
 vendor/bin/camxoverridesettings
 vendor/bin/hw/vendor.qti.esepowermanager@1.1-service
 vendor/bin/hw/vendor.qti.secure_element@1.2-service
@@ -1825,7 +1825,7 @@ vendor/lib64/vendor.qti.esepowermanager@1.1.so
 vendor/lib64/vendor.rongcard.hardware.eid_rk@1.0.so
 
 # Security - Connection services
-vendor/app/ConnectionSecurityService/ConnectionSecurityService.apk;PRESIGNED
+vendor/app/ConnectionSecurityService/ConnectionSecurityService.apk
 vendor/bin/qwesd
 vendor/bin/ssgqmigd
 vendor/bin/ssgqmigd64
@@ -1860,7 +1860,7 @@ vendor/lib64/libspukeymintprovision.so
 vendor/lib64/libspukeymintutils.so
 
 # Security - TEE and authentication
-vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk;PRESIGNED
+vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk
 vendor/bin/GPTEE_Sample_client
 vendor/bin/hw/vendor.meizu.hardware.fido@2.0-service
 vendor/bin/hw/vendor.meizu.hardware.ifaa@1.0-service
@@ -2157,7 +2157,7 @@ vendor/lib64/vendor.qti.hardware.limits@1.1.so
 vendor/lib64/vendor.qti.hardware.limits@1.2.so
 
 # Time and alarm
-vendor/app/TimeService/TimeService.apk;PRESIGNED
+vendor/app/TimeService/TimeService.apk
 vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service
 vendor/bin/power_off_alarm
 vendor/bin/time_daemon

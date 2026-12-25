@@ -5,7 +5,6 @@
 
 # Source modules and LineageOS compatibility libraries used by the vendor image.
 PRODUCT_PACKAGES += \
-    CneApp.libvndfwk_detect_jni.qti_vendor_symlink \
     android.hardware.bluetooth.audio@2.0-impl \
     android.hardware.drm-service.clearkey \
     android.hardware.hardware_keystore.xml \
