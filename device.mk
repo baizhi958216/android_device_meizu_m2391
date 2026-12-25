@@ -188,13 +188,6 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom \
     $(DEVICE_PATH)/configs/init/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc
 
-# Preserve upstream notices alongside the notices generated for this build.
-PRODUCT_COPY_FILES += \
-    vendor/meizu/m2391/proprietary/vendor/etc/NOTICE.xml.gz:$(TARGET_COPY_OUT_VENDOR)/etc/NOTICE.stock.xml.gz \
-    vendor/meizu/m2391/proprietary/odm/etc/NOTICE.xml.gz:$(TARGET_COPY_OUT_ODM)/etc/NOTICE.stock.xml.gz \
-    vendor/meizu/m2391/proprietary/vendor_dlkm/etc/NOTICE.xml.gz:$(TARGET_COPY_OUT_VENDOR_DLKM)/etc/NOTICE.stock.xml.gz \
-    vendor/meizu/m2391/proprietary/system_dlkm/etc/NOTICE.xml.gz:$(TARGET_COPY_OUT_SYSTEM_DLKM)/etc/NOTICE.stock.xml.gz
-
 $(call inherit-product, vendor/meizu/m2391/m2391-vendor.mk)
 
 # COW v2/gzip matches the supported Android 12.1-based recovery.

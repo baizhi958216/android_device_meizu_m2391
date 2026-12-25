@@ -4,39 +4,17 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-import shutil
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ims_fixup import remove_ims_overlay
 from camera_multicam_fixup import fix_camera_multicam
 from uwb_hal_fixup import fix_uwb_hal
 
-from extract_utils.extract_recovery import (
-    extract_ramdisk,
-    parse_mkbootimg_fragments,
-    unpack_bootimg,
-)
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.fixups_blob import blob_fixup
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
-
-
-def extract_vendor_boot(ctx, file_path, dump_dir):
-    """Extract DTB and ramdisk's signed kernel modules."""
-    destination = Path(dump_dir, 'vendor_boot')
-    destination.mkdir(exist_ok=True)
-    with TemporaryDirectory() as temporary:
-        args = unpack_bootimg(file_path, temporary)
-        shutil.copyfile(Path(temporary, 'dtb'), destination / 'dtb')
-        fragments = parse_mkbootimg_fragments(args)
-        platform = [fragment for fragment in fragments if fragment.ramdisk_type == 1]
-        if len(platform) != 1:
-            raise ValueError('Expected platform vendor ramdisk')
-        extract_ramdisk(platform[0].path, destination)
-    return file_path
 
 
 def lib_fixup_vendor_suffix(lib, partition):
@@ -156,9 +134,6 @@ module = ExtractUtilsModule(
         'vendor/etc/init/hw/init.qcom.rc': blob_fixup().regex_replace(
             r'(?m)^import /vendor/etc/init/hw/init\.qcom\.factory\.rc\n', '',
         ),
-    },
-    extract_fns={
-        r'^vendor_boot\.img$': extract_vendor_boot,
     },
 )
 

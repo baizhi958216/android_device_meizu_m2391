@@ -60,8 +60,13 @@ def remove_ims_overlay(ctx, file, file_path, **kwargs):
         else:
             chunks.append(chunk)
         offset += length
-    if removed != 1 or depth:
-        raise ValueError('Expected exactly one complete IMS overlay element')
+    if depth:
+        raise ValueError('Unclosed IMS overlay element in AndroidManifest.xml')
+    if removed == 0:
+        # Already stripped when re-extracting from a running LineageOS build.
+        return
+    if removed != 1:
+        raise ValueError(f'Expected at most one IMS overlay element, found {removed}')
     patched = bytearray(manifest[:header] + b''.join(chunks))
     struct.pack_into('<I', patched, 4, len(patched))
     temporary = Path(file_path + '.ims-tmp')

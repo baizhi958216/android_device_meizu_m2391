@@ -543,11 +543,8 @@ vendor/etc/permissions/android.software.verified_boot.xml
 vendor/etc/permissions/handheld_core_hardware.xml
 
 # Core - Platform configuration
-odm/etc/group;EXTRACT_ONLY
-odm/etc/passwd;EXTRACT_ONLY
 vendor/etc/excluded-input-devices.xml
 vendor/etc/hal_uuid_map_config.xml
-vendor/etc/mkshrc;EXTRACT_ONLY
 vendor/etc/ueventd.rc
 
 # Core - Platform utilities
@@ -877,7 +874,7 @@ vendor/lib64/libmzfactory.so
 
 # Fingerprint - Payment services
 # Platform signing preserves android.uid.system for the app-to-HAL bridge.
-system/app/IFAAService/IFAAService.apk;EXTRACT_ONLY;FILEGROUP=m2391_ifaa_service_apk
+system/app/IFAAService/IFAAService.apk:system_ext/app/IFAAService/IFAAService.apk;EXTRACT_ONLY;FILEGROUP=m2391_ifaa_service_apk
 
 # Fingerprint
 vendor/bin/hw/qfp-daemon
@@ -1248,12 +1245,6 @@ vendor/usr/keylayout/Vendor_2212_Product_0010.kl
 # Kernel module blocklist - Vendor DLKM
 vendor_dlkm/lib/modules/system_dlkm.modules.blocklist
 
-# Licenses and notices
-odm/etc/NOTICE.xml.gz;EXTRACT_ONLY
-system_dlkm/etc/NOTICE.xml.gz;EXTRACT_ONLY
-vendor/etc/NOTICE.xml.gz;EXTRACT_ONLY
-vendor_dlkm/etc/NOTICE.xml.gz;EXTRACT_ONLY
-
 # Media - Codecs and postprocessing
 vendor/bin/hw/android.hardware.media.omx@1.0-service
 vendor/bin/hw/qconfigservice
@@ -1284,8 +1275,6 @@ vendor/etc/media_profiles_kalama.xml
 vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy
 vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy
 vendor/lib/libOmxCore.so
-# Keep diagnostic blob for extraction/hash checks only. Its dump
-# filter suppresses decoded output with the source-built Codec2 wrapper.
 vendor/lib/libmm-omxcore.so
 vendor/lib/libqc2colorconvertfilter.so
 vendor/lib/libqc2filter.so
@@ -1315,9 +1304,6 @@ vendor/lib/vndk/libstagefright_omx.so;MODULE_SUFFIX=_vndk
 vendor/lib64/libCOSNet_spatial_qnn_quantized.so
 vendor/lib64/libOmxCore.so
 vendor/lib64/libQcelp13SwCodec.so
-# Keep diagnostic blob for extraction/hash checks only. Its dump
-# filter suppresses decoded output with the source-built Codec2 wrapper.
-vendor/lib64/libc2filterplugin.so;EXTRACT_ONLY
 vendor/lib64/libffmpeg_utils.so
 vendor/lib64/libjpege.so
 vendor/lib64/libmm-omxcore.so
@@ -1796,7 +1782,6 @@ vendor/firmware/vpu33_4v.mbn
 vendor/firmware/vpu33_4v_unsigned.mbn
 
 # RIL - QCRIL database
-vendor/etc/qcril_database/qcrilNr.db;EXTRACT_ONLY
 vendor/etc/qcril_database/upgrade/config/10.0_config.sql;FILEGROUP=m2391_qcril_sql_files
 vendor/etc/qcril_database/upgrade/config/11.0_config.sql;FILEGROUP=m2391_qcril_sql_files
 vendor/etc/qcril_database/upgrade/config/12.0_config.sql;FILEGROUP=m2391_qcril_sql_files
