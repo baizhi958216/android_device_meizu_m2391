@@ -1,0 +1,10 @@
+[
+  {
+    "repository": "android_kernel_meizu_m2391",
+    "target_path": "kernel/meizu/m2391"
+  },
+  {
+    "repository": "android_kernel_meizu_m2391-modules",
+    "target_path": "kernel/meizu/m2391-modules"
+  }
+]
