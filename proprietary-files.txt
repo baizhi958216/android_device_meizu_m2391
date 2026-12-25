@@ -573,7 +573,6 @@ vendor/lib64/libmfec.so
 vendor/lib64/libmpbase.so
 vendor/lib64/libnative-api.so
 vendor/lib64/liboemaids_vendor.so
-vendor/lib64/liboffloadhal.so
 vendor/lib64/libos.so
 vendor/lib64/libplatformconfig.so
 vendor/lib64/libpolygon.so
@@ -1459,7 +1458,6 @@ vendor/lib64/libdpmqmihal.so
 vendor/lib64/libdsi_netctrl.so
 vendor/lib64/libdsutils.so
 vendor/lib64/libembmsservice.so
-vendor/lib64/libipanat.so
 vendor/lib64/libmdmimgload.so
 vendor/lib64/libnetmgr.so
 vendor/lib64/libnetmgr_common.so
