@@ -18,3 +18,7 @@ PRODUCT_BRAND := Meizu
 PRODUCT_MODEL := MEIZU 20 Pro
 
 PRODUCT_GMS_CLIENTID_BASE := android-meizu
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="meizu_20Pro_CN-user 16 BQ2A.251016.001-BP2A.250605.031.A3 1764145455 release-keys" \
+    BuildFingerprint=meizu/meizu_20Pro_CN/meizu20Pro:16/BQ2A.251016.001-BP2A.250605.031.A3/1764145455:user/release-keys
