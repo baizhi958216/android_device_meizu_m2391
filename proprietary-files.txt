@@ -1538,13 +1538,10 @@ vendor/bin/battery_stats
 vendor/bin/fan_service
 vendor/bin/hw/vendor.meizu.hardware.meizu_charging@1.0-service
 vendor/bin/meizu_charging_helper
-vendor/bin/mpower_manager
 vendor/bin/pm_ioctl_app
 vendor/etc/init/vendor.meizu.hardware.meizu_charging@1.0-service.rc
-vendor/etc/init/vendor.meizu.mpower_manager.rc
 vendor/etc/init/vendor.qti.battery_stats.rc
 vendor/etc/meizu_charging.ini
-vendor/etc/mpower.ini
 vendor/etc/powerhint.xml
 vendor/etc/pwr/AODPowerOptFeature.xml
 vendor/etc/pwr/PSMPowerOptFeature.xml
@@ -1566,7 +1563,6 @@ vendor/etc/res/images/default/charger/meizu_fhd_num_9.png
 vendor/etc/res/images/default/charger/meizu_fhd_num_percent.png
 vendor/lib64/libgamepoweroptfeature.so
 vendor/lib64/libpowercallback.so
-vendor/lib64/libxcharge_manager.so
 vendor/lib64/vendor.meizu.hardware.meizu_charging@1.0.so
 
 # RIL

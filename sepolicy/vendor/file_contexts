@@ -47,7 +47,6 @@
 /dev/msm_cirrus_playback u:object_r:audio_device:s0
 /dev/stmvl53l1_ranging  u:object_r:st_dtof_device:s0
 /vendor/bin/image_update u:object_r:image_update_exec:s0
-/vendor/bin/mpower_manager  u:object_r:mpower_manager_exec:s0
 /sys/rstinfo/rstinfo_enable    u:object_r:sysfs_rstinfo_file:s0
 /sys/class/timed_output/vibrator/enable u:object_r:vib_strength_sysfs:s0
 
