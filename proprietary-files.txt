@@ -27,16 +27,9 @@ vendor/etc/audio/sku_kalama/resourcemanager_meizu_stub.xml
 vendor/etc/audio/sku_kalama_qssi/audio_policy_configuration.xml
 vendor/etc/audio_policy_volumes.xml
 vendor/etc/backend_conf.xml
-vendor/etc/card-defs.xml
-vendor/etc/default_volume_tables.xml
-vendor/etc/media_codecs_google_c2_audio.xml
 vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
-vendor/etc/seccomp_policy/c2audio.vendor.base-arm.policy
-vendor/etc/seccomp_policy/c2audio.vendor.base-arm64.policy
-vendor/etc/seccomp_policy/c2audio.vendor.ext-arm.policy
-vendor/etc/seccomp_policy/c2audio.vendor.ext-arm64.policy
 vendor/etc/virtual_audio_policy_configuration.xml
 vendor/firmware/spk-game.txt
 vendor/firmware/spk-movie.txt
@@ -537,12 +530,8 @@ vendor/etc/init/update_erf_partition.rc
 vendor/etc/init/vendor.qti.psiclient@1.0-service.rc
 
 # Core - Permission declarations
-vendor/etc/permissions/android.software.midi.xml
-vendor/etc/permissions/android.software.sip.voip.xml
-vendor/etc/permissions/android.software.verified_boot.xml
 
 # Core - Platform configuration
-vendor/etc/excluded-input-devices.xml
 vendor/etc/hal_uuid_map_config.xml
 vendor/etc/ueventd.rc
 
@@ -921,7 +910,6 @@ vendor/etc/init/vendor.qsap.location.rc
 vendor/etc/init/vendor.qsap.qapeservice.rc
 vendor/etc/izat.conf
 vendor/etc/lowi.conf
-vendor/etc/permissions/android.hardware.location.gps.xml
 vendor/etc/sap.conf
 vendor/etc/sec_config
 vendor/etc/seccomp_policy/gnss@2.0-base.policy
@@ -979,8 +967,6 @@ vendor/lib64/vendor.qti.gnss-service.so
 
 # Graphics - Adreno and Vulkan
 vendor/app/com.qualcomm.qti.gpudrivers.kalama.api33/com.qualcomm.qti.gpudrivers.kalama.api33.apk;PRESIGNED
-vendor/etc/permissions/android.software.opengles.deqp.level.xml
-vendor/etc/permissions/android.software.vulkan.deqp.level.xml
 vendor/lib/egl/eglSubDriverAndroid.so
 vendor/lib/egl/libEGL_adreno.so
 vendor/lib/egl/libGLESv1_CM_adreno.so
@@ -1258,8 +1244,6 @@ vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
 vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc
 vendor/etc/init/vppservice.rc
 vendor/etc/media_codecs.xml
-vendor/etc/media_codecs_google_c2_video.xml
-vendor/etc/media_codecs_google_video_le.xml
 vendor/etc/media_codecs_kalama.xml
 vendor/etc/media_codecs_kalama_vendor.xml
 vendor/etc/media_codecs_performance_kalama.xml
@@ -1479,7 +1463,6 @@ vendor/etc/init/netmgrd.rc
 vendor/etc/init/port-bridge.rc
 vendor/etc/init/shsusrd.rc
 vendor/etc/init/vendor.dpmd.rc
-vendor/etc/permissions/android.software.ipsec_tunnels.xml
 vendor/etc/seccomp_policy/atfwd@2.0.policy
 vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so
 vendor/lib64/libconfigdb.so
@@ -1524,7 +1507,6 @@ vendor/etc/libnfc-mtp-SN100_38_4MHZ.conf
 vendor/etc/libnfc-nci.conf
 vendor/etc/libnfc-qrd-SN100.conf
 vendor/etc/libnfc-qrd-SN100_38_4MHZ.conf
-vendor/etc/permissions/com.android.nfc_extras.xml
 vendor/lib64/jcos_nq_client.so
 vendor/lib64/libsn100u_fw.so
 vendor/lib64/libsn220u_fw.so
@@ -1675,7 +1657,6 @@ vendor/bin/qms
 vendor/bin/qtigetprop;MAKE_COPY_RULE_ONLY
 vendor/bin/qtisetprop;MAKE_COPY_RULE_ONLY
 vendor/etc/init/qcrilNrd.rc
-vendor/etc/permissions/noRil/apq_excluded_telephony_features.xml
 vendor/etc/seccomp_policy/qcrilnr@2.0.policy
 vendor/etc/seccomp_policy/qms.policy
 vendor/etc/telephony_packages.xml
@@ -1849,7 +1830,6 @@ vendor/etc/init/vendor.qti.esepowermanager@1.1-service.rc
 vendor/etc/init/vendor.qti.secure_element@1.2-service.rc
 vendor/etc/init/vendor.rongcard.hardware.eid_rk@1.0-service.rc
 vendor/etc/permissions/com.android.se.xml
-vendor/etc/permissions/com.nxp.mifare.xml
 vendor/lib64/android.hardware.secure_element@1.0-impl.so
 vendor/lib64/hw/vendor.qti.esepowermanager@1.1-impl.so
 vendor/lib64/hw/vendor.rongcard.hardware.eid_rk@1.0-impl.so
@@ -1984,14 +1964,6 @@ vendor/etc/init/vendor.qsap.sensors.rc
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate@1.0-service.rc
 vendor/etc/init/vendor.sensors.qti.rc
 vendor/etc/init/vendor.sensors.sscrpcd.rc
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.accelerometer.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.compass.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.dynamic.head_tracker.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.gyroscope.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.light.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.proximity.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.stepcounter.xml
-vendor/etc/permissions/sku_kalama/android.hardware.sensor.stepdetector.xml
 vendor/etc/seccomp_policy/qsap_sensors.policy
 vendor/etc/sensors/config/json.lst
 vendor/etc/sensors/config/kailua_ak991x_0.json
