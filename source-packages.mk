@@ -6,324 +6,41 @@
 # Source modules and LineageOS compatibility libraries used by the vendor image.
 PRODUCT_PACKAGES += \
     CneApp.libvndfwk_detect_jni.qti_vendor_symlink \
-    android.frameworks.cameraservice.common@2.0.vendor \
-    android.frameworks.cameraservice.device@2.0.vendor \
-    android.frameworks.cameraservice.device@2.1.vendor \
-    android.frameworks.cameraservice.service@2.0.vendor \
-    android.frameworks.cameraservice.service@2.1.vendor \
-    android.frameworks.cameraservice.service@2.2.vendor \
-    android.frameworks.sensorservice@1.0.vendor \
-    android.hardware.atrace@1.0.vendor \
-    android.hardware.audio.common@4.0.vendor \
-    android.hardware.audio.common@5.0.vendor \
-    android.hardware.audio.common@6.0.vendor \
-    android.hardware.audio.common@7.0-enums.vendor \
-    android.hardware.audio.common@7.0.vendor \
-    android.hardware.audio.common@7.1-enums.vendor \
-    android.hardware.audio.effect@2.0.vendor \
-    android.hardware.audio.effect@4.0.vendor \
-    android.hardware.audio.effect@5.0.vendor \
-    android.hardware.audio.effect@6.0.vendor \
-    android.hardware.audio.effect@7.0.vendor \
-    android.hardware.audio@2.0.vendor \
-    android.hardware.audio@4.0.vendor \
-    android.hardware.audio@5.0.vendor \
-    android.hardware.audio@6.0.vendor \
-    android.hardware.audio@7.0.vendor \
-    android.hardware.audio@7.1.vendor \
-    android.hardware.authsecret@1.0.vendor \
-    android.hardware.biometrics.common-V1-ndk.vendor \
-    android.hardware.biometrics.fingerprint-V1-ndk.vendor \
     android.hardware.bluetooth.audio@2.0-impl \
-    android.hardware.bluetooth.audio@2.0.vendor \
-    android.hardware.bluetooth.audio@2.1.vendor \
-    android.hardware.bluetooth@1.0.vendor \
-    android.hardware.bluetooth@1.1.vendor \
-    android.hardware.boot@1.0.vendor \
-    android.hardware.boot@1.1.vendor \
-    android.hardware.boot@1.2.vendor \
-    android.hardware.camera.common@1.0.vendor \
-    android.hardware.camera.device@1.0.vendor \
-    android.hardware.camera.device@3.2.vendor \
-    android.hardware.camera.device@3.3.vendor \
-    android.hardware.camera.device@3.4.vendor \
-    android.hardware.camera.device@3.5.vendor \
-    android.hardware.camera.device@3.6.vendor \
-    android.hardware.camera.provider@2.4.vendor \
-    android.hardware.cas.native@1.0.vendor \
-    android.hardware.cas@1.0.vendor \
-    android.hardware.cas@1.1.vendor \
-    android.hardware.cas@1.2.vendor \
     android.hardware.drm-service.clearkey \
-    android.hardware.drm@1.0.vendor \
-    android.hardware.drm@1.1.vendor \
-    android.hardware.drm@1.2.vendor \
-    android.hardware.drm@1.3.vendor \
-    android.hardware.gatekeeper@1.0.vendor \
-    android.hardware.graphics.composer@2.1.vendor \
-    android.hardware.graphics.composer@2.2.vendor \
-    android.hardware.graphics.composer@2.3.vendor \
-    android.hardware.graphics.composer@2.4.vendor \
     android.hardware.hardware_keystore.xml \
     android.hardware.health-service.qti \
-    android.hardware.health@1.0.vendor \
-    android.hardware.health@2.0.vendor \
-    android.hardware.health@2.1.vendor \
-    android.hardware.keymaster@3.0.vendor \
-    android.hardware.keymaster@4.0.vendor \
-    android.hardware.keymaster@4.1.vendor \
-    android.hardware.media.c2@1.0.vendor \
-    android.hardware.nfc@1.0.vendor \
-    android.hardware.nfc@1.1.vendor \
-    android.hardware.nfc@1.2.vendor \
-    android.hardware.power-V4-ndk.vendor \
-    android.hardware.power@1.0.vendor \
-    android.hardware.power@1.1.vendor \
-    android.hardware.power@1.2.vendor \
-    android.hardware.radio@1.0.vendor \
-    android.hardware.radio@1.1.vendor \
-    android.hardware.radio@1.2.vendor \
-    android.hardware.radio@1.3.vendor \
-    android.hardware.radio@1.4.vendor \
-    android.hardware.radio@1.5.vendor \
-    android.hardware.radio@1.6.vendor \
-    android.hardware.secure_element@1.0.vendor \
-    android.hardware.secure_element@1.1.vendor \
-    android.hardware.secure_element@1.2.vendor \
-    android.hardware.security.keymint-V1-ndk.vendor \
     android.hardware.sensors-service.multihal \
-    android.hardware.sensors@1.0.vendor \
-    android.hardware.sensors@2.0-ScopedWakelock.vendor \
-    android.hardware.sensors@2.0.vendor \
-    android.hardware.sensors@2.1.vendor \
-    android.hardware.soundtrigger@2.1.vendor \
-    android.hardware.soundtrigger@2.2.vendor \
-    android.hardware.soundtrigger@2.3.vendor \
-    android.hardware.tetheroffload.config@1.0.vendor \
-    android.hardware.tetheroffload.control@1.0.vendor \
-    android.hardware.tetheroffload.control@1.1.vendor \
-    android.hardware.thermal@1.0.vendor \
-    android.hardware.thermal@2.0.vendor \
-    android.hardware.usb.gadget@1.0.vendor \
-    android.hardware.usb.gadget@1.1.vendor \
-    android.hardware.usb@1.0.vendor \
-    android.hardware.usb@1.1.vendor \
-    android.hardware.usb@1.2.vendor \
-    android.hardware.weaver@1.0.vendor \
-    android.hidl.allocator@1.0.vendor \
-    android.system.keystore2-V1-ndk.vendor \
-    android.system.net.netd@1.0.vendor \
-    android.system.net.netd@1.1.vendor \
-    android.system.wifi.keystore@1.0.vendor \
     audio.bluetooth.default \
-    awk_vendor \
-    boringssl_self_test_vendor \
     checkpoint_gc \
-    com.dsi.ant@1.0.vendor \
-    dumpsys_vendor \
-    group_odm \
-    group_vendor \
-    libalsautils.vendor \
-    libaudiopreprocessing \
-    libavservices_minijail.vendor \
-    libbinderdebug.vendor \
     libbluetooth_audio_session \
     libbluetooth_audio_session_aidl \
-    libbundlewrapper \
     libcamera2ndk_vendor \
-    libchrome.vendor \
-    libclearkeycasplugin \
-    libcodec2_hidl@1.0.vendor \
     libcodec2_hidl_plugin \
-    libcodec2_vndk.vendor \
-    libdownmix \
-    libdrm.vendor \
-    libdrmclearkeyplugin \
-    libdynproc \
-    libeffectproxy \
-    libeffects \
-    libeffectsconfig.vendor \
-    libgflags.vendor \
-    libhapticgenerator \
-    libhidltransport.vendor \
     libhidparser \
-    libhwbinder.vendor \
     libjson \
-    libkeymaster_messages.vendor \
     libkeystore-engine-wifi-hidl \
     libkeystore-wifi-hidl \
-    libldnhncr \
-    libmediautils_vendor.vendor \
-    libmemunreachable.vendor \
     libnbaio_mono \
     libnetfilter_conntrack \
     libnfnetlink \
-    libopus.vendor \
     libprotobuf-cpp-full-3.9.1-vendorcompat \
     libprotobuf-cpp-lite-3.9.1-vendorcompat \
-    libpsi.vendor \
-    libqti_vndfwk_detect.vendor \
     libqti_vndfwk_detect_vendor \
-    libreference-ril \
-    libreverbwrapper \
-    libril \
     librilutils \
     libsensorndkbridge \
-    libstagefright_amrnb_common.vendor \
-    libstagefright_bufferpool@2.0.1.vendor \
-    libstagefright_enc_common.vendor \
-    libstagefright_flacdec.vendor \
-    libstagefright_softomx.vendor \
     libstagefright_softomx_plugin.vendor \
     libtinycompress \
-    libvisualizer \
     libvmmem \
-    libvndfwk_detect_jni.qti.vendor \
     libvndfwk_detect_jni.qti_vendor \
-    libvorbisidec.vendor \
-    libvpx.vendor \
     libwfdaac_vendor \
     libwifi-hal \
     libwpa_client \
-    logwrapper_vendor \
-    mkshrc_vendor \
-    passwd_odm \
-    passwd_vendor \
-    rfs_apq_gnss_hlos_symlink \
-    rfs_apq_gnss_ramdumps_symlink \
-    rfs_apq_gnss_readonly_firmware_symlink \
-    rfs_apq_gnss_readonly_vendor_firmware_symlink \
-    rfs_apq_gnss_readwrite_symlink \
-    rfs_apq_gnss_shared_symlink \
-    rfs_mdm_adsp_hlos_symlink \
-    rfs_mdm_adsp_ramdumps_symlink \
-    rfs_mdm_adsp_readonly_firmware_symlink \
-    rfs_mdm_adsp_readonly_vendor_firmware_symlink \
-    rfs_mdm_adsp_readwrite_symlink \
-    rfs_mdm_adsp_shared_symlink \
-    rfs_mdm_cdsp_hlos_symlink \
-    rfs_mdm_cdsp_ramdumps_symlink \
-    rfs_mdm_cdsp_readonly_firmware_symlink \
-    rfs_mdm_cdsp_readonly_vendor_firmware_symlink \
-    rfs_mdm_cdsp_readwrite_symlink \
-    rfs_mdm_cdsp_shared_symlink \
-    rfs_mdm_mpss_hlos_symlink \
-    rfs_mdm_mpss_ramdumps_symlink \
-    rfs_mdm_mpss_readonly_firmware_symlink \
-    rfs_mdm_mpss_readonly_vendor_firmware_symlink \
-    rfs_mdm_mpss_readwrite_symlink \
-    rfs_mdm_mpss_shared_symlink \
-    rfs_mdm_slpi_hlos_symlink \
-    rfs_mdm_slpi_ramdumps_symlink \
-    rfs_mdm_slpi_readonly_firmware_symlink \
-    rfs_mdm_slpi_readonly_vendor_firmware_symlink \
-    rfs_mdm_slpi_readwrite_symlink \
-    rfs_mdm_slpi_shared_symlink \
-    rfs_mdm_tn_hlos_symlink \
-    rfs_mdm_tn_ramdumps_symlink \
-    rfs_mdm_tn_readonly_firmware_symlink \
-    rfs_mdm_tn_readonly_vendor_firmware_symlink \
-    rfs_mdm_tn_readwrite_symlink \
-    rfs_mdm_tn_shared_symlink \
-    rfs_mdm_wpss_hlos_symlink \
-    rfs_mdm_wpss_ramdumps_symlink \
-    rfs_mdm_wpss_readonly_firmware_symlink \
-    rfs_mdm_wpss_readonly_vendor_firmware_symlink \
-    rfs_mdm_wpss_readwrite_symlink \
-    rfs_mdm_wpss_shared_symlink \
-    rfs_msm_adsp_hlos_symlink \
-    rfs_msm_adsp_ramdumps_symlink \
-    rfs_msm_adsp_readonly_firmware_symlink \
-    rfs_msm_adsp_readonly_vendor_firmware_symlink \
-    rfs_msm_adsp_readwrite_symlink \
-    rfs_msm_adsp_shared_symlink \
-    rfs_msm_cdsp_hlos_symlink \
-    rfs_msm_cdsp_ramdumps_symlink \
-    rfs_msm_cdsp_readonly_firmware_symlink \
-    rfs_msm_cdsp_readonly_vendor_firmware_symlink \
-    rfs_msm_cdsp_readwrite_symlink \
-    rfs_msm_cdsp_shared_symlink \
-    rfs_msm_mpss_hlos_symlink \
-    rfs_msm_mpss_ramdumps_symlink \
-    rfs_msm_mpss_readonly_firmware_symlink \
-    rfs_msm_mpss_readonly_vendor_firmware_symlink \
-    rfs_msm_mpss_readwrite_symlink \
-    rfs_msm_mpss_shared_symlink \
-    rfs_msm_slpi_hlos_symlink \
-    rfs_msm_slpi_ramdumps_symlink \
-    rfs_msm_slpi_readonly_firmware_symlink \
-    rfs_msm_slpi_readonly_vendor_firmware_symlink \
-    rfs_msm_slpi_readwrite_symlink \
-    rfs_msm_slpi_shared_symlink \
-    rfs_msm_wpss_hlos_symlink \
-    rfs_msm_wpss_ramdumps_symlink \
-    rfs_msm_wpss_readonly_firmware_symlink \
-    rfs_msm_wpss_readonly_vendor_firmware_symlink \
-    rfs_msm_wpss_readwrite_symlink \
-    rfs_msm_wpss_shared_symlink \
     rkp_factory_extraction_tool \
-    selinux_policy_nonsystem \
-    selinux_policy_odm \
-    selinux_policy_vendor \
-    sh_vendor \
     system_core_charger_res_images_battery_fail.png_default_vendor \
     system_core_charger_res_images_battery_scale.png_default_vendor \
-    toolbox_vendor \
-    toybox_vendor \
     usb_compositions.conf \
-    vendor.display.config@1.0.vendor \
-    vendor.display.config@1.1.vendor \
-    vendor.display.config@1.10.vendor \
-    vendor.display.config@1.11.vendor \
-    vendor.display.config@1.2.vendor \
-    vendor.display.config@1.3.vendor \
-    vendor.display.config@1.4.vendor \
-    vendor.display.config@1.5.vendor \
-    vendor.display.config@1.6.vendor \
-    vendor.display.config@1.7.vendor \
-    vendor.display.config@1.8.vendor \
-    vendor.display.config@1.9.vendor \
-    vendor.display.config@2.0.vendor \
-    vendor.qti.hardware.bluetooth.audio-V1-ndk.vendor \
-    vendor.qti.hardware.bluetooth_audio@2.0.vendor \
-    vendor.qti.hardware.bluetooth_audio@2.1.vendor \
-    vendor.qti.hardware.btconfigstore@1.0.vendor \
-    vendor.qti.hardware.btconfigstore@2.0.vendor \
-    vendor.qti.hardware.camera.aon@1.0.vendor \
-    vendor.qti.hardware.camera.aon@1.1.vendor \
-    vendor.qti.hardware.camera.aon@1.2.vendor \
-    vendor.qti.hardware.camera.aon@1.3.vendor \
-    vendor.qti.hardware.camera.device@1.0.vendor \
-    vendor.qti.hardware.camera.postproc@1.0.vendor \
-    vendor.qti.hardware.capabilityconfigstore@1.0.vendor \
-    vendor.qti.hardware.display.allocator@1.0.vendor \
-    vendor.qti.hardware.display.allocator@3.0.vendor \
-    vendor.qti.hardware.display.allocator@4.0.vendor \
-    vendor.qti.hardware.display.composer@1.0.vendor \
-    vendor.qti.hardware.display.composer@2.0.vendor \
-    vendor.qti.hardware.display.composer@3.0.vendor \
-    vendor.qti.hardware.display.composer@3.1.vendor \
-    vendor.qti.hardware.display.demura@2.0.vendor \
-    vendor.qti.hardware.display.mapper@1.0.vendor \
-    vendor.qti.hardware.display.mapper@1.1.vendor \
-    vendor.qti.hardware.display.mapper@2.0.vendor \
-    vendor.qti.hardware.display.mapper@3.0.vendor \
-    vendor.qti.hardware.display.mapper@4.0.vendor \
-    vendor.qti.hardware.display.mapperextensions@1.0.vendor \
-    vendor.qti.hardware.display.mapperextensions@1.1.vendor \
-    vendor.qti.hardware.display.mapperextensions@1.2.vendor \
-    vendor.qti.hardware.display.mapperextensions@1.3.vendor \
-    vendor.qti.hardware.perf@2.0.vendor \
-    vendor.qti.hardware.perf@2.1.vendor \
-    vendor.qti.hardware.perf@2.2.vendor \
-    vendor.qti.hardware.perf@2.3.vendor \
-    vendor.qti.hardware.qspa-V1-ndk.vendor \
-    vendor.qti.hardware.servicetracker@1.0.vendor \
-    vendor.qti.hardware.servicetracker@1.1.vendor \
-    vendor.qti.hardware.servicetracker@1.2.vendor \
-    vendor.qti.hardware.wifi.supplicant-V1-ndk.vendor
-
-PRODUCT_PACKAGES += vndservice
+    vndservice
 
 # Source-built audio service and platform HAL wrappers. Device calibration,
 # DSP firmware and proprietary codec/algorithm libraries remain vendor inputs.
@@ -338,7 +55,6 @@ PRODUCT_PACKAGES += \
 # Qualcomm AudioReach/PAL/AGM and generic services replace stock prebuilts.
 PRODUCT_PACKAGES += \
     android.hardware.atrace@1.0-service \
-    android.hardware.cas@1.2-service \
     android.hardware.soundtrigger@2.1-impl:64 \
     android.hardware.soundtrigger@2.2-impl:64 \
     android.hardware.soundtrigger@2.3-impl:64 \
@@ -371,9 +87,7 @@ PRODUCT_PACKAGES += \
     librmnetctl \
     libsndcardparser:64 \
     libvolumelistener:64 \
-    vendor.qti.hardware.AGMIPC@1.0.vendor \
     vendor.qti.hardware.AGMIPC@1.0-impl:64 \
-    vendor.qti.hardware.pal@1.0.vendor:64 \
     vendor.qti.hardware.pal@1.0-impl:64
 
 # Standard feature declarations copied unchanged from platform source.
@@ -427,7 +141,6 @@ PRODUCT_PACKAGES += \
     hostapd \
     hostapd_cli \
     libwifi-hal-qcom \
-    local_time.default \
     nqnfcinfo \
     sensors.dynamic_sensor_hal \
     vendor.qti.hardware.memtrack-service \

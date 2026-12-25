@@ -16,6 +16,7 @@ TARGET_2ND_ARCH_VARIANT := armv8-a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
+BOARD_USES_QCOM_HARDWARE := true
 TARGET_BOARD_PLATFORM := kalama
 TARGET_BOOTLOADER_BOARD_NAME := kalama
 TARGET_NO_BOOTLOADER := true
@@ -126,10 +127,11 @@ $(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
 # AudioReach, Codec2 audio and SoundTrigger are hosted by 64-bit services.
 # Keep the unrelated 32-bit OMX, external camera and application stacks.
 $(call soong_config_set,soundtrigger,audioserver_multilib,64)
-$(call soong_config_set,qtiaudio,feature_agm_hidl,true)
-$(call soong_config_set,qtiaudio,feature_pal_hidl,true)
-$(call soong_config_set,qtiaudio,feature_hal_v7,true)
-$(call soong_config_set,qtiaudio,feature_sound_trigger,true)
+AUDIO_FEATURE_ENABLED_AGM_HIDL := true
+AUDIO_FEATURE_ENABLED_PAL_HIDL := true
+AUDIO_FEATURE_ENABLED_HAL_V7 := true
+BOARD_SUPPORTS_SOUND_TRIGGER := true
+BOARD_SUPPORTS_OPENSOURCE_STHAL := true
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608
@@ -228,16 +230,6 @@ TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/configs/properties/system_ext.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/configs/properties/vendor.prop
 TARGET_ODM_PROP += $(DEVICE_PATH)/configs/properties/odm.prop
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab.qcom
-
-# Point source-built Power and Display HALs at the QSSI display interfaces.
-$(call soong_config_set,qtidisplay,headers_namespace,vendor/qcom/opensource/commonsys-intf/display)
-$(call soong_config_set,qtidisplay,libdisplayconfig_qti_namespace,hardware/qcom-caf/sm8550)
-$(call soong_config_set,qtidisplay,default,true)
-$(call soong_config_set,qtidisplay,drmpp,true)
-$(call soong_config_set,qtidisplay,gralloc4,true)
-$(call soong_config_set,qtidisplay,gralloc_handle_has_custom_content_md_reserved_size,true)
-$(call soong_config_set,qtidisplay,gralloc_handle_has_reserved_size,true)
-$(call soong_config_set,qtidisplay,gralloc_handle_has_ubwcp_format,false)
 
 # Wi-Fi (source-built wpa_supplicant, hostapd, and QCOM Wi-Fi HAL)
 BOARD_WLAN_DEVICE := qcwcn

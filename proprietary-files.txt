@@ -540,7 +540,6 @@ vendor/etc/init/vendor.qti.psiclient@1.0-service.rc
 vendor/etc/permissions/android.software.midi.xml
 vendor/etc/permissions/android.software.sip.voip.xml
 vendor/etc/permissions/android.software.verified_boot.xml
-vendor/etc/permissions/handheld_core_hardware.xml
 
 # Core - Platform configuration
 vendor/etc/excluded-input-devices.xml
@@ -680,8 +679,6 @@ vendor/etc/seccomp_policy/wifidisplayhalservice.policy
 vendor/etc/smomo_setting.xml
 vendor/etc/snapdragon_color_libs_config.xml
 vendor/etc/wfdconfig.xml
-vendor/lib/hw/gralloc.default.so
-vendor/lib64/hw/gralloc.default.so
 vendor/lib64/libFileMux_proprietary.so
 vendor/lib64/libbacklight-calib.so
 vendor/lib64/libclstc_algorithm_adapter.so
@@ -1042,7 +1039,6 @@ vendor/gpu/kbc/unified_ksqs.bin
 
 # Haptics
 vendor/lib64/hw/tiktap_algo.default.so
-vendor/lib64/hw/vibrator.default.so
 vendor/lib64/libqtivibratoreffect.so
 vendor/lib64/libqtivibratoreffectoffload.so
 vendor/lib64/libvibrator.so;MODULE_SUFFIX=_vendor
@@ -1830,7 +1826,6 @@ vendor/bin/rmt_storage
 vendor/bin/tftp_server
 vendor/etc/init/vendor.qti.rmt_storage.rc
 vendor/etc/init/vendor.qti.tftp.rc
-vendor/rfs/rfs_symlinks
 
 # RIL - SIM and eSIM
 vendor/bin/ccid_daemon_nr

@@ -5,17 +5,12 @@
 
 DEVICE_PATH := device/meizu/m2391
 
+$(call inherit-product, hardware/qcom-caf/common/common.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(DEVICE_PATH)/source-packages.mk)
 
-# Qualcomm Boot HAL preserves the GPT-based A/B slot attributes.
-# Export upstream namespace roots. Matching vendor prebuilts use prefer: true
-# to replace source placeholders, including PAL's libPeripheralStateUtils.
-PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH) hardware/qcom-caf/bootctrl \
-    hardware/qcom-caf/sm8550 hardware/qcom-caf/thermal hardware/qcom-caf/wlan \
-    hardware/qcom-caf/wlan/qcwcn vendor/qcom/opensource/commonsys/display \
-    vendor/qcom/opensource/commonsys-intf/display \
-    vendor/qcom/opensource/dataservices
+# Qualcomm namespaces are registered automatically by BoardConfigQcom.mk.
+PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 
 PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -146,42 +141,18 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.telephony.default_network=26,26
 
-# Vendor filesystem and source-generated SELinux policy.
+# Vendor mountpoints.
 PRODUCT_PACKAGES += \
-    fs_config_dirs_nonsystem \
-    fs_config_files_nonsystem \
     vendor_firmware_mnt_mountpoint \
     vendor_bt_firmware_mountpoint \
-    vendor_dsp_mountpoint \
-    vendor_compatibility_matrix.xml
+    vendor_dsp_mountpoint
 
+# Recovery HALs and sideload support (base recovery modules come from base_vendor.mk).
 PRODUCT_PACKAGES += \
-    adbd.recovery \
-    cgroups.recovery.json \
-    charger.recovery \
-    init_second_stage.recovery \
-    ld.config.recovery.txt \
-    linker.recovery \
-    otacerts.recovery \
-    recovery \
     update_engine_sideload \
-    servicemanager.recovery \
-    shell_and_utilities_recovery \
-    watchdogd.recovery \
     android.hardware.boot-service.qti.recovery \
     android.hardware.fastboot-service.example_recovery \
     android.hardware.health-service.example_recovery
-
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.recovery.usb.vid?=18D1 \
-    ro.recovery.usb.adb.pid?=D001 \
-    ro.recovery.usb.fastboot.pid?=4EE0
-
-PRODUCT_HOST_PACKAGES += \
-    e2fsdroid \
-    mke2fs \
-    sload_f2fs \
-    make_f2fs
 
 # Use the same partition layout in Android, first-stage init and recovery.
 PRODUCT_COPY_FILES += \
