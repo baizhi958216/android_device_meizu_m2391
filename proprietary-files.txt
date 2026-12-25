@@ -2305,7 +2305,6 @@ vendor/firmware/soft_alarm.bin
 vendor/firmware/soft_alarm01.bin
 
 # Touch
-vendor/bin/gt_mp_test
 
 # Touch - Firmware
 vendor/firmware/goodix_cfg_group.bin
