@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 """Keep the IMS implementation but remove its QSSI overlay selection gate."""
 import struct
 import zipfile

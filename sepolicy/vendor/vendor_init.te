@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 set_prop(vendor_init, vendor_camera_prop)
 set_prop(vendor_init, audio_prop)
 set_prop(vendor_init, vendor_qcc_prop)

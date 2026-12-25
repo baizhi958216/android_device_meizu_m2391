@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 # Register the Meizu AW8697 backend after preparing its sysfs controls.
 on post-fs-data
     chown system system /sys/class/meizu/motor/enable

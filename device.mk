@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 DEVICE_PATH := device/meizu/m2391
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)

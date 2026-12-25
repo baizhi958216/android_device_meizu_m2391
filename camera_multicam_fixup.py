@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 """Restore the third MCX mode in the m2391 CHI override (arm64).
 
 The logical camera lists UW/wide/tele default transition map only

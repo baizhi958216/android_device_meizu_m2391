@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
     <!-- Use CDC NCM (1) instead of RNDIS (0) for USB tethering so macOS,
          Windows 10/11, and Linux hosts work natively without extra drivers. -->

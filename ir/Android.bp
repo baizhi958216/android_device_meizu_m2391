@@ -1,4 +1,8 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
+//
+
 cc_binary {
     name: "android.hardware.ir-service.m2391",
     // Preserve the OEM init service name, SELinux transition and fs_config.

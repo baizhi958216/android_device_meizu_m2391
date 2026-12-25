@@ -1,4 +1,8 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
+//
+
 runtime_resource_overlay {
     name: "M2391TelephonyOverlay",
     certificate: "platform",

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <WifiVendorHal version="1">
     <path>/vendor/lib64/libwifi-hal-qcom.so</path>
     <primary>1</primary>

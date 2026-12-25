@@ -1,4 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 type data_role_sysfs, fs_type, sysfs_type;
 type dtof_only_device, dev_type;

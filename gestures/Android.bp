@@ -1,4 +1,8 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
+//
+
 android_app {
     name: "M2391Gestures",
     srcs: ["src/**/*.java"],

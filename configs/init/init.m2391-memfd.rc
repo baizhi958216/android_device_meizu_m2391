@@ -1,3 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Keep API 33 ashmem compatibility with the enabled Linux 6.18 driver.
 on early-init
     setprop sys.use_memfd false

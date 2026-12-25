@@ -1,4 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # The ST ToF HAL locates VL53L1 by querying input device names.
 allow hal_camera_default input_device:dir { read open search };

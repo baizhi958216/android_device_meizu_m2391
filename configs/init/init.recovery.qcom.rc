@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 on init
     setprop sys.usb.configfs 1
     setprop sys.usb.controller a600000.dwc3

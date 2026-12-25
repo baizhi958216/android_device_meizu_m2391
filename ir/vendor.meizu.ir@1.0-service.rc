@@ -1,3 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
 service vendor.meizu.ir@1.0 /vendor/bin/hw/vendor.meizu.ir@1.0-service
     class hal
     user system

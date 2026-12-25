@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <displayConfiguration>
     <name>MEIZU 20 Pro built-in OLED</name>
     <!-- Keep the same 360dp UI width across both physical display modes. -->

@@ -1,4 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 type hal_eid_default, domain, halclientdomain, vendor_hal_qteeconnector_client;
 type hal_eid_default_exec, exec_type, file_type, vendor_file_type;

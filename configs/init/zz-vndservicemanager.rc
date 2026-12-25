@@ -1,3 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Loaded after the source module's vndservicemanager.rc.
 # Delay its first start until APEX libraries and namespaces are ready.
 service vndservicemanager /vendor/bin/vndservicemanager /dev/vndbinder

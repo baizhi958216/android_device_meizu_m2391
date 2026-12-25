@@ -1,4 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 type m2391_ufs_control_device, dev_type;
 type m2391_recovery_bootctl_exec, exec_type, file_type;

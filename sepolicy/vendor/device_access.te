@@ -1,4 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 binder_call(fix_1347671, vendor_hal_keymint_qti)
 binder_call(hal_eid_client, hal_eid_server)

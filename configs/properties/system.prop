@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 ro.zygote=zygote64_32
 ro.crypto.volume.filenames_mode=aes-256-cts
 

@@ -1,4 +1,8 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
+//
+
 #include "Transmit.h"
 
 #include <aidl/android/hardware/ir/BnConsumerIr.h>

@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 """Make the OEM UCI transport pass its actual receive capacity to read(2).
 
 phTmlUwb_spi_read(handle, buffer, capacity) overwrites capacity with 4, but

@@ -1,4 +1,8 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
+//
+
 filegroup {
     name: "m2391_qcril_config_sql",
     srcs: ["config/13.1_config.sql"],

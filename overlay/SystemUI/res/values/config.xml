@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
     <!-- Keep AOD in DOZE: the stock display HAL rejects frame presents in
          DOZE_SUSPEND, leaving the panel stuck on the last submitted time. -->

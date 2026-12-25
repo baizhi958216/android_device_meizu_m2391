@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 DEVICE_PATH := device/meizu/m2391
 
 include build/make/target/board/BoardConfigMainlineCommon.mk

@@ -1,3 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
 # Pass the persisted boot resolution to msm_drm before hwcomposer initializes.
 on early-boot && property:persist.sys.m2391.boot_resolution=*
     write /sys/module/msm_drm/parameters/boot_resolution ${persist.sys.m2391.boot_resolution}

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    SPDX-FileCopyrightText: The LineageOS Project
     SPDX-License-Identifier: Apache-2.0
     Fingerprint clients negotiate the HAL version and retain v1 fallback calls.
     OMAPI retains a frozen v1 stable AIDL API. These declarations preserve the

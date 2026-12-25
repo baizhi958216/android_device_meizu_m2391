@@ -1,4 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
 
 # First-stage init creates physical super and DTBO nodes before policy is loaded.
 # Its normal /dev/block restorecon must finish before ueventd coldboot and OTA.

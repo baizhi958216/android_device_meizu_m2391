@@ -1,3 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
 /sys/devices/platform/soc/9c0000\.qcom,qupv3_i2c_geni_se/994000\.i2c/i2c-2/2-005a/enable u:object_r:sysfs_vibrator:s0
 /sys/devices/platform/soc/9c0000\.qcom,qupv3_i2c_geni_se/994000\.i2c/i2c-2/2-005a/set_mback u:object_r:sysfs_vibrator:s0
 /sys/devices/platform/soc/9c0000\.qcom,qupv3_i2c_geni_se/994000\.i2c/i2c-2/2-005a/cont u:object_r:sysfs_vibrator:s0

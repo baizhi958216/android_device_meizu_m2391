@@ -1,4 +1,8 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
+//
+
 #include <C2FenceFactory.h>
 
 // Keep the real C++ return type: C2Fence is returned through a hidden argument,

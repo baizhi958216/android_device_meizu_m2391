@@ -1,4 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
+#
+
 # Vendor accounts and non-default file capabilities/ownership for m2391.
 
 [AID_VENDOR_QTI_DIAG]

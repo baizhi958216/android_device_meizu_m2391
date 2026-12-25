@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
     <!-- SR100's CCC hopping capability (A2=1F) uses the FiRa extension
          masks: modes in bits 4:2 and sequences in bits 1:0. The legacy

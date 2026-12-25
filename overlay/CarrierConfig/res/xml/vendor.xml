@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <carrier_config_list>
     <carrier_config>
         <int-array name="5g_nr_ssrsrp_thresholds_int_array" num="4">

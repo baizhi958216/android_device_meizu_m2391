@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources>
     <!-- The AIDL HAL reports (540,1807,r95) in 1080x2400 pixels. SystemUI
          scales from the maximum physical mode (1440x3200), so use 4/3 here.
