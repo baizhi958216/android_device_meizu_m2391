@@ -119,7 +119,6 @@ vendor/firmware/rcv-voice.txt
 
 # Audio - Sound trigger
 vendor/bin/agmvoiceui
-vendor/lib64/hw/sound_trigger.primary.kalama.so
 vendor/lib64/libcapiv2svacnnvendor.so
 vendor/lib64/libcapiv2svarnnvendor.so
 vendor/lib64/libcapiv2udk7vendor.so
@@ -1025,10 +1024,6 @@ vendor/gpu/kbc/unified_ksqs.bin
 
 # Haptics
 vendor/lib64/hw/tiktap_algo.default.so
-vendor/lib64/libqtivibratoreffect.so
-vendor/lib64/libqtivibratoreffectoffload.so
-vendor/lib64/libvibrator.so;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.qti.hardware.vibrator.impl.so
 
 # Haptics - Firmware
 vendor/firmware/aw8697_osc_rtp_24K_5s.bin
@@ -1438,8 +1433,6 @@ vendor/bin/adpl
 vendor/bin/ctrlapp_dut
 vendor/bin/dpmQmiMgr
 vendor/bin/embmsslServer
-vendor/bin/ipacm
-vendor/bin/ipacm-diag
 vendor/bin/mdm_helper
 vendor/bin/mdm_helper_proxy
 vendor/bin/netmgrd
@@ -1447,8 +1440,6 @@ vendor/bin/port-bridge
 vendor/bin/qti
 vendor/bin/shsusrd
 vendor/bin/vendor.dpmd
-vendor/etc/IPACM_Filter_cfg.xml
-vendor/etc/IPACM_cfg.xml
 vendor/etc/data/dsi_config.xml
 vendor/etc/data/netmgr_config.xml
 vendor/etc/dpm_vndr/vendor.dpm.conf
@@ -1457,8 +1448,6 @@ vendor/etc/init/dataqti.rc
 vendor/etc/init/dpmQmiMgr.rc
 vendor/etc/init/init.embmssl_server.rc
 vendor/etc/init/ipa_fws.rc
-vendor/etc/init/ipacm-diag.rc
-vendor/etc/init/ipacm.rc
 vendor/etc/init/netmgrd.rc
 vendor/etc/init/port-bridge.rc
 vendor/etc/init/shsusrd.rc
@@ -1526,7 +1515,6 @@ vendor/bin/poweropt-service
 vendor/bin/qcc-trd
 vendor/bin/qcc-vendor
 vendor/bin/system_dlkm_modprobe.sh;MAKE_COPY_RULE_ONLY
-vendor/bin/vendor.qti.qspa-service
 vendor/bin/vendor.qti.qspmhal@1.0-service
 vendor/bin/vendor_modprobe.sh;MAKE_COPY_RULE_ONLY
 vendor/etc/init/init.qccvendor.rc
@@ -1534,7 +1522,6 @@ vendor/etc/init/init.qti.qcv.rc
 vendor/etc/init/poweropt-service.rc
 vendor/etc/init/vendor.qti.hardware.iop@2.0-service.rc
 vendor/etc/init/vendor.qti.hardware.perf-hal-service.rc
-vendor/etc/init/vendor.qti.qspa-service.rc:vendor/etc/init/vendor.qti.qspa-service.m2391.rc
 vendor/etc/init/vendor.qti.qspmhal@1.0-service.rc
 vendor/etc/lm/AdaptLaunchFeature.xml
 vendor/etc/lm/AppClassifierFeature.xml
@@ -2227,7 +2214,6 @@ vendor/etc/wifi/kiwi_v2/WCNSS_qcom_cfg.ini
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/vendor_cmd.xml
 vendor/etc/wifi/wpa_supplicant_overlay.conf
-vendor/lib64/libwifi-hal-ctrl.so
 vendor/lib64/vendor.qti.hardware.wifi.wifilearner@1.0.so
 
 # Wi-Fi Display

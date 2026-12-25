@@ -157,10 +157,16 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
     hostapd_cli \
+    ipacm \
+    IPACM_cfg.xml \
+    IPACM_Filter_cfg.xml \
+    libwifi-hal-ctrl \
     libwifi-hal-qcom \
     nqnfcinfo \
     sensors.dynamic_sensor_hal \
+    sound_trigger.primary.kalama \
     vendor.qti.hardware.memtrack-service \
+    vendor.qti.qspa-service \
     wpa_cli \
     wpa_supplicant \
     wpa_supplicant.conf

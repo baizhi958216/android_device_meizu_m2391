@@ -17,10 +17,6 @@ from extract_utils.fixups_blob import blob_fixup
 from extract_utils.main import ExtractUtils, ExtractUtilsModule
 
 
-def lib_fixup_vendor_suffix(lib, partition):
-    return f'{lib}_vendor' if partition == 'vendor' else None
-
-
 def lib_fixup_system_ext_suffix(lib, partition):
     return f'{lib}_system_ext' if partition == 'system_ext' else None
 
@@ -31,7 +27,6 @@ module = ExtractUtilsModule(
     add_firmware_proprietary_file=True,
     lib_fixups={
         **lib_fixups,
-        'libvibrator': lib_fixup_vendor_suffix,
         ('vendor.qti.diaghal@1.0', 'vendor.qti.imsrtpservice@3.0',
          'vendor.qti.imsrtpservice@3.1'): lib_fixup_system_ext_suffix,
     },
