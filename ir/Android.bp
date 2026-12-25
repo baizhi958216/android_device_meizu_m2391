@@ -16,7 +16,7 @@ cc_binary {
         "liblog",
     ],
     init_rc: ["vendor.meizu.ir@1.0-service.rc"],
-    // The OEM VINTF fragment is included by DEVICE_MANIFEST_KALAMA_FILES.
+    vintf_fragments: ["android.hardware.ir-service.m2391.xml"],
     cflags: ["-Wall", "-Wextra", "-Werror"],
     cpp_std: "c++17",
 }

@@ -14,6 +14,7 @@ cc_binary {
         "liblog",
     ],
     init_rc: ["vibrator.m2391.rc"],
+    vintf_fragments: ["android.hardware.vibrator-service.m2391.xml"],
     cflags: ["-Wall", "-Wextra", "-Werror"],
     cpp_std: "c++17",
 }
