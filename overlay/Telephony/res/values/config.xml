@@ -4,9 +4,6 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Keep the source carrier service and the stock vendor.xml configuration.
-         GMS CarrierSettings bypasses the legacy Qualcomm IMS carrier overlay. -->
-    <string name="platform_carrier_config_package" translatable="false">com.android.carrierconfig</string>
     <!-- ImsResolver reads TeleService resources for the device MMTEL provider. -->
     <string name="config_ims_mmtel_package" translatable="false">org.codeaurora.ims</string>
 </resources>

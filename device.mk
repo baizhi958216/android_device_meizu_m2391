@@ -67,7 +67,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.display.demura-service \
     M2391Gestures \
-    M2391CarrierConfig \
     M2391ApertureOverlay \
     M2391FrameworkOverlay \
     M2391SecureElementOverlay \
