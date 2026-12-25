@@ -156,23 +156,6 @@ module = ExtractUtilsModule(
         'vendor/etc/init/hw/init.qcom.rc': blob_fixup().regex_replace(
             r'(?m)^import /vendor/etc/init/hw/init\.qcom\.factory\.rc\n', '',
         ),
-        # assemble_vintf supplies the version of the source-built policy.
-        'vendor/etc/vintf/manifest_kalama.xml': blob_fixup()
-        .regex_replace(r'\s*<sepolicy>[\s\S]*?</sepolicy>', '')
-        # The source-built audio service/impl replace the stock HIDL service,
-        # so its VINTF declarations must not be shipped twice.
-        .regex_replace(
-            r'\s*<hal format="hidl">\s*<name>android\.hardware\.audio(\.effect)?</name>[\s\S]*?</hal>',
-            '',
-        )
-        .regex_replace(
-            r'\s*<hal format="hidl">\s*<name>vendor\.qti\.hardware\.factory</name>[\s\S]*?</hal>',
-            '',
-        )
-        .regex_replace(
-            r'\s*<hal format="hidl">\s*<name>vendor\.qti\.hardware\.soter</name>[\s\S]*?</hal>',
-            '',
-        ),
     },
     extract_fns={
         r'^vendor_boot\.img$': extract_vendor_boot,

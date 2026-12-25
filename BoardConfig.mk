@@ -135,9 +135,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 DEVICE_MANIFEST_SKUS := kalama
 DEVICE_MANIFEST_KALAMA_FILES := \
-    vendor/meizu/m2391/proprietary/vendor/etc/vintf/manifest_kalama.xml \
-    $(sort $(wildcard vendor/meizu/m2391/proprietary/vendor/etc/vintf/manifest/*.xml))
-DEVICE_MATRIX_FILE := vendor/meizu/m2391/proprietary/vendor/etc/vintf/compatibility_matrix.xml
+    $(DEVICE_PATH)/configs/vintf/manifest_kalama.xml \
+    $(sort $(wildcard $(DEVICE_PATH)/configs/vintf/manifest/*.xml))
+DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/configs/properties/system.prop
