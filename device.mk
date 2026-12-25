@@ -15,8 +15,19 @@ PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
+AB_OTA_POSTINSTALL_CONFIG += \
+    RUN_POSTINSTALL_system=true \
+    POSTINSTALL_PATH_system=system/bin/otapreopt_script \
+    FILESYSTEM_TYPE_system=ext4 \
+    POSTINSTALL_OPTIONAL_system=true
+
+AB_OTA_POSTINSTALL_CONFIG += \
+    RUN_POSTINSTALL_vendor=true \
+    POSTINSTALL_PATH_vendor=bin/checkpoint_gc \
+    FILESYSTEM_TYPE_vendor=erofs \
+    POSTINSTALL_OPTIONAL_vendor=true
 
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS := \
@@ -73,6 +84,7 @@ PRODUCT_PACKAGES += \
     m2391_framework_compatibility_matrix_7 \
     update_engine \
     update_verifier \
+    otapreopt_script \
     bootctl
 
 # IServiceManager's C++ ABI must match the source-built vendor libbinder.
@@ -161,10 +173,6 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/init/init.recovery.qcom.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.qcom.rc
 
 $(call inherit-product, vendor/meizu/m2391/m2391-vendor.mk)
-
-# COW v2/gzip matches the supported Android 12.1-based recovery.
-PRODUCT_VIRTUAL_AB_COW_VERSION := 2
-PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := gz
 
 # Device-specific vendor libraries and filesystem links.
 PRODUCT_PACKAGES += \
