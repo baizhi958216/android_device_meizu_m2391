@@ -20,3 +20,8 @@ dontaudit fix_1347671 serialno_prop:file r_file_perms;
 dontaudit fix_1347671 hal_drm_service:service_manager find;
 
 binder_use(fix_1347671)
+binder_call(fix_1347671, vendor_hal_keymint_qti)
+allow servicemanager fix_1347671:binder { call transfer };
+allow servicemanager fix_1347671:dir { search };
+allow servicemanager fix_1347671:file { read open };
+allow servicemanager fix_1347671:process { getattr };

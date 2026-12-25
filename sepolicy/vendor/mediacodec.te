@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow mediacodec videofilter_data_file:file create_file_perms;
+allow mediacodec videofilter_data_file:dir create_dir_perms;
+
+# App-created MediaCodec message queues are shared with the codec service.
+allow mediacodec appdomain:memfd_file { read write getattr map };

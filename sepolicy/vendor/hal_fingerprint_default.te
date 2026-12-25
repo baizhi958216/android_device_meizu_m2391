@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+set_prop(hal_fingerprint_default, vendor_meizu_fingerprint_prop)
+allow hal_fingerprint_default hal_meizu_fingerprint_hwservice:hwservice_manager { add find };
+allow hal_fingerprint_default fingerprint_device:chr_file rw_file_perms;
+allow hal_fingerprint_default sysfs_fingerprint_file:dir r_dir_perms;
+allow hal_fingerprint_default sysfs_fingerprint_file:file rw_file_perms;
+allow hal_fingerprint_default vendor_fingerprint_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_fingerprint_file:file create_file_perms;

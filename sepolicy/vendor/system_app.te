@@ -1,0 +1,19 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow system_app hal_ifaa_hwservice:hwservice_manager { find };
+allow system_app hal_ifaa_default:binder { call transfer };
+get_prop(system_app, vendor_ifaa_prop)
+
+allow system_app hal_fido_hwservice:hwservice_manager { find };
+allow system_app hal_fido_default:binder { call transfer };
+get_prop(system_app, vendor_fido_prop)
+
+get_prop(system_app, vendor_meizu_fingerprint_prop)
+
+# M2391Gestures toggles Goodix gesture masks and game touch mode.
+allow system_app sysfs_tp_file:dir r_dir_perms;
+allow system_app sysfs_tp_file:file rw_file_perms;
+allow system_app sysfs_touch_game_mode:file { getattr open write };

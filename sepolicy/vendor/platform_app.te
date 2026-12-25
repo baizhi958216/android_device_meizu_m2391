@@ -1,0 +1,18 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow platform_app hal_eid_hwservice:hwservice_manager { find };
+allow platform_app hal_eid_default:binder { call };
+
+allow platform_app hal_fingerprint_hwservice:hwservice_manager { find };
+allow platform_app vendor_qfp-daemon:binder { call transfer };
+get_prop(platform_app, vendor_meizu_fingerprint_prop)
+
+# Android 17 runs targetSdk<=36 platform apps in platform_app_36.
+hal_client_domain(platform_app_36, hal_fingerprint)
+
+allow platform_app hal_ifaa_hwservice:hwservice_manager { find };
+allow platform_app hal_ifaa_default:binder { call transfer };
+get_prop(platform_app, vendor_ifaa_prop)

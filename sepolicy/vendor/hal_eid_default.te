@@ -18,4 +18,9 @@ get_prop(hal_eid_default, vendor_tee_listener_prop)
 allow hal_eid_default vendor_hal_esepowermanager_hwservice:hwservice_manager { find };
 allow hal_eid_default vendor_dmabuf_qseecom_ta_heap_device:chr_file { ioctl read write open };
 allow hal_eid_default vendor_hal_esepowermanager_qti:binder { call };
-allow hal_eid_default proc_sysrq:file { write lock append map open };
+
+binder_call(hal_eid_client, hal_eid_server)
+binder_call(hal_eid_server, hal_eid_client)
+allow hal_eid_server hal_eid_hwservice:hwservice_manager { add find };
+allow hal_eid_server hidl_base_hwservice:hwservice_manager { add };
+allow hal_eid_client hal_eid_hwservice:hwservice_manager { find };

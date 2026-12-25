@@ -1,0 +1,11 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow vendor_qti_init_shell proc_mz_info:file { read getattr setattr open };
+
+# init.qcom.post_boot.sh enables SSR, WLAN self-recovery, and board camera ID.
+set_prop(vendor_qti_init_shell, vendor_ssr_prop)
+allow vendor_qti_init_shell sysfs_cnss_recovery:file rw_file_perms;
+set_prop(vendor_qti_init_shell, vendor_meizu_camera_id_prop)

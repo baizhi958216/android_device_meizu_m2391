@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Boot HAL stats A/B dtbo_a/dtbo_b block devices (labeled dtbo_block_device by system_ext file_contexts).
+allow hal_bootctl_default dtbo_block_device:blk_file getattr;

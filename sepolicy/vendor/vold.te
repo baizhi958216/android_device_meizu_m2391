@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Silence benign vold mount-table scans on vendor QMCS (neverallowed to coredomain) and /mnt/product.
+dontaudit vold vendor_qmcs_file:dir read;
+dontaudit vold mnt_product_file:dir search;

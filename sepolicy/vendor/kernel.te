@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Linux 6.18 direct kernel firmware loading checks system:firmware_load on firmware_class.path targets.
+allow kernel { vendor_firmware_file vendor_configs_file }:system firmware_load;

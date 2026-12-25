@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Linux 6.18 enforces netlink_route_socket nlmsg xperms for RTM_GETLINK (0x12) and RTM_GETADDR (0x16).
+# Both base nlmsg permission and allowxperm are required when netlink_xperm=1.
+allow hal_tetheroffload_default self:netlink_route_socket nlmsg;
+allowxperm hal_tetheroffload_default self:netlink_route_socket nlmsg { 0x12 0x16 };

@@ -5,14 +5,6 @@
 
 init_daemon_domain(mpower_manager)
 
-allow mpower_manager storage_file:lnk_file { read };
-allow mpower_manager mnt_user_file:lnk_file { read };
-allow mpower_manager mnt_user_file:dir { search };
 allow mpower_manager proc_mpower_kmsg:file rw_file_perms;
 allow mpower_manager proc_cmdline:file r_file_perms;
 allow mpower_manager proc_version:file r_file_perms;
-allow mpower_manager sdcardfs:dir { read write create open add_name remove_name search };
-allow mpower_manager sdcardfs:file { write create getattr append unlink open };
-allow mpower_manager storage_file:dir { search };
-allow mpower_manager fuse:dir { read write create open add_name remove_name search };
-allow mpower_manager fuse:file { read write create getattr append unlink open };

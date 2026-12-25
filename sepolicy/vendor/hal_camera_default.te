@@ -9,6 +9,11 @@ allow hal_camera_default input_device:chr_file { ioctl read open };
 
 # Keep ToF controls separate from generic sysfs write access.
 allow hal_camera_default sysfs_st_dtof:file rw_file_perms;
+allow hal_camera_default dtof_only_device:chr_file { ioctl read write open };
+allow hal_camera_default st_dtof_device:chr_file { ioctl read write open };
+allow hal_camera_default vendor_persist_dtof_file:dir { search };
+allow hal_camera_default vendor_persist_dtof_file:file r_file_perms;
+get_prop(hal_camera_default, vendor_meizu_camera_id_prop)
 
 # Vendor init executes restorecon in init.camera.m2391.rc at boot.
 allow vendor_init sysfs:file relabelfrom;

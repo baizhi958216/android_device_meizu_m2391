@@ -1,0 +1,10 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow hal_health_default swap_dfp_allow_sysfs:file { read getattr open };
+allow hal_health_default data_role_sysfs:file { read write getattr open };
+allow hal_health_default pps_online_sysfs:file { read getattr open };
+allow hal_health_default sysfs_wireless_charger:file rw_file_perms;
+get_prop(hal_health_default, vendor_soc_name_prop)

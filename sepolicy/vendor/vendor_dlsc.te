@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Linux 6.18 enforces netlink_route_socket nlmsg xperms for RTM_GETLINK (0x12).
+allow vendor_dlsc self:netlink_route_socket nlmsg;
+allowxperm vendor_dlsc self:netlink_route_socket nlmsg { 0x12 };
