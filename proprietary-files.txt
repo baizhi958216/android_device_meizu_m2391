@@ -10,20 +10,7 @@
 vendor/etc/audio/sku_kalama/audio_effects.conf
 vendor/etc/audio/sku_kalama/audio_effects.xml
 vendor/etc/audio/sku_kalama/audio_policy_configuration.xml
-vendor/etc/audio/sku_kalama/mixer_paths_kalama_cdp.xml
-vendor/etc/audio/sku_kalama/mixer_paths_kalama_cdp_apq.xml
-vendor/etc/audio/sku_kalama/mixer_paths_kalama_cdp_wsa883x.xml
-vendor/etc/audio/sku_kalama/mixer_paths_kalama_grd.xml
 vendor/etc/audio/sku_kalama/mixer_paths_kalama_mtp.xml
-vendor/etc/audio/sku_kalama/mixer_paths_kalama_mtp_apq.xml
-vendor/etc/audio/sku_kalama/mixer_paths_kalama_qrd.xml
-vendor/etc/audio/sku_kalama/mixer_paths_meizu_stub.xml
-vendor/etc/audio/sku_kalama/resourcemanager_kalama_cdp.xml
-vendor/etc/audio/sku_kalama/resourcemanager_kalama_cdp_apq.xml
-vendor/etc/audio/sku_kalama/resourcemanager_kalama_grd.xml
-vendor/etc/audio/sku_kalama/resourcemanager_kalama_mtp_apq.xml
-vendor/etc/audio/sku_kalama/resourcemanager_kalama_qrd.xml
-vendor/etc/audio/sku_kalama/resourcemanager_meizu_stub.xml
 vendor/etc/audio/sku_kalama_qssi/audio_policy_configuration.xml
 vendor/etc/audio_policy_volumes.xml
 vendor/etc/backend_conf.xml
@@ -51,22 +38,10 @@ vendor/lib64/libmcs.so
 vendor/lib64/libqtigefar.so
 
 # Audio - ACDB calibration
-vendor/etc/acdbdata/IDP_UPD/IDP_UPD_acdb_cal.acdb
-vendor/etc/acdbdata/IDP_UPD/IDP_UPD_workspaceFileXml.qwsp
 vendor/etc/acdbdata/ffv_models/ffv__5.0.1_0.1__3.0.0_0.0__eai_2.10_enpu3.pmd
 vendor/etc/acdbdata/ffv_models/ffv__5.0.1_0.1__eai_2.10_enpu3.pmd
-vendor/etc/acdbdata/kalama_cdp/CDP_acdb_cal.acdb
-vendor/etc/acdbdata/kalama_cdp/CDP_workspaceFileXml.qwsp
-vendor/etc/acdbdata/kalama_cdp_apq/CDP_APQ_acdb_cal.acdb
-vendor/etc/acdbdata/kalama_cdp_apq/CDP_APQ_workspaceFileXml.qwsp
-vendor/etc/acdbdata/kalama_grd/GRD_acdb_cal.acdb
-vendor/etc/acdbdata/kalama_grd/GRD_workspaceFileXml.qwsp
 vendor/etc/acdbdata/kalama_mtp/MTP_acdb_cal.acdb
 vendor/etc/acdbdata/kalama_mtp/MTP_workspaceFileXml.qwsp
-vendor/etc/acdbdata/kalama_mtp_apq/MTP_APQ_acdb_cal.acdb
-vendor/etc/acdbdata/kalama_mtp_apq/MTP_APQ_workspaceFileXml.qwsp
-vendor/etc/acdbdata/kalama_qrd/QRD_acdb_cal.acdb
-vendor/etc/acdbdata/kalama_qrd/QRD_workspaceFileXml.qwsp
 vendor/etc/acdbdata/nn_ns_models/fai__2.0.0_0.1__3.0.0_0.0__3.1.0_0.0__3.2.0_0.0__eai_2.7_enpu3.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.0.0_0.1__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.3.0_0.1__3.0.0_0.0__eai_1.10.pmd
@@ -163,9 +138,7 @@ vendor/etc/camera/camxoverridesettings.txt
 vendor/etc/camera/style.pcg2
 vendor/etc/external_camera_config.xml
 vendor/etc/init/android.hardware.camera.provider@2.4-external-service.rc:vendor/etc/init/android.hardware.camera.provider@2.4-external-service.m2391.rc
-vendor/etc/init/qvrd_vndr.rc
 vendor/etc/init/vendor.qti.camera.provider-service_64.rc
-vendor/etc/seccomp_policy/qvr@2.0.policy
 vendor/lib64/android.hardware.camera.provider@2.4-external.so
 vendor/lib64/android.hardware.camera.provider@2.4-legacy.so
 vendor/lib64/camera.device@1.0-impl.so
@@ -372,10 +345,9 @@ vendor/lib64/libmmcamera_lscv35.so
 vendor/lib64/libmmcamera_mfnr.so
 vendor/lib64/libmmcamera_mfnr_t4.so
 vendor/lib64/libmmcamera_pdpc.so
+vendor/lib64/libmzfactory.so
 vendor/lib64/libopestriping.so
 vendor/lib64/libqshcamera.so
-vendor/lib64/libqvrcamera_client.qti.so
-vendor/lib64/libqvrcameraplayback.so
 vendor/lib64/libremosaic_wrapper.so
 vendor/lib64/libremosaiclib.so
 vendor/lib64/librmsclib1.so
@@ -416,20 +388,7 @@ vendor/firmware/CAMERA_ICP_170.elf
 
 # Compute - Neural networks and vision
 vendor/bin/COSNet_spatial_8bit_quantized.serialized.bin;MAKE_COPY_RULE_ONLY
-vendor/bin/hw/qvrservice
-vendor/bin/hw/sxrservice
-vendor/bin/qvrdatacapture
-vendor/bin/qvrdatalogger
-vendor/bin/qvrdatauploader
 vendor/etc/eva/facedetection/model3.dat
-vendor/etc/init/sxrd.rc
-vendor/etc/qvr/cfg/519/0/65536/mtpkailua.txt
-vendor/etc/qvr/cfg/519/0/65536/mtpkailua_6dof_config.xml
-vendor/etc/qvr/cfg/519/0/65536/mtpkailua_qvr_3dof_tracker_config.txt
-vendor/etc/qvr/qvr_hid_device_list.txt
-vendor/etc/qvr/qvr_usb_device_list.txt
-vendor/etc/qvr/qvrservice_config.txt
-vendor/etc/seccomp_policy/sxr@2.0.policy
 vendor/lib/libcv_common.so
 vendor/lib/libeva.so
 vendor/lib/libqnnengine.so
@@ -444,7 +403,6 @@ vendor/lib64/libbitmlenginev2.so
 vendor/lib64/libcv_common.so
 vendor/lib64/libeva.so
 vendor/lib64/libeva_util.so
-vendor/lib64/libeye_tracking_dsp_sample_stub.so
 vendor/lib64/libfastcvdsp_stub.so
 vendor/lib64/libfastcvopt.so
 vendor/lib64/libhalide_hexagon_host.so
@@ -453,21 +411,13 @@ vendor/lib64/libopencv.so
 vendor/lib64/libopencv3a.so
 vendor/lib64/libqnnengine.so
 vendor/lib64/libqsegnet.so
-vendor/lib64/libqvr_cam_cdsp_driver_stub.so
-vendor/lib64/libqvr_cdsp_driver_stub.so
-vendor/lib64/libqvr_eyetracking_plugin.so
-vendor/lib64/libqvrservice.so
-vendor/lib64/libqvrservice_client.qti.so
 vendor/lib64/libscveCommon.so
 vendor/lib64/libscveCommon_stub.so
 vendor/lib64/libscveObjectSegmentation.so
 vendor/lib64/libscveObjectSegmentation_stub.so
 vendor/lib64/libscveObjectTracker.so
 vendor/lib64/libscveObjectTracker_stub.so
-vendor/lib64/libsxrservice.so
-vendor/lib64/libsxrservice_client.qti.so
 vendor/lib64/libtracker_6dof_impl.so
-vendor/lib64/vendor.qti.hardware.qxr-V1-ndk.so
 
 # Compute - Neural networks and vision - Firmware
 vendor/firmware/evass.b00
@@ -598,15 +548,12 @@ vendor/lib64/libtlpd_logger.so
 system_ext/lib/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.diaghal@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/bin/diag-router
-vendor/bin/diag_mdlog
 vendor/bin/diagcommd
 vendor/bin/init.qti.kernel.debug-kalama.sh;MAKE_COPY_RULE_ONLY
 vendor/bin/init.qti.kernel.early_debug-kalama.sh;MAKE_COPY_RULE_ONLY
-vendor/bin/ssr_diag
 vendor/etc/init/diagcommd.rc
 vendor/etc/init/vendor.qti.diag.rc
 vendor/lib64/libdiag.so
-vendor/lib64/libdiagjni.so
 vendor/lib64/vendor.qti.diaghal@1.0.so
 
 # Display
@@ -806,17 +753,12 @@ vendor/lib/rfsa/adsp/libarc_htp_driver_skel.so
 vendor/lib/rfsa/adsp/libbitml_nsp_skel.so
 vendor/lib/rfsa/adsp/libbitml_nsp_v2_skel.so
 vendor/lib/rfsa/adsp/libdsp_streamer_binning.so
-vendor/lib/rfsa/adsp/libdsp_streamer_qvrcam_receiver.so
 vendor/lib/rfsa/adsp/libevadsp_3_0.so
-vendor/lib/rfsa/adsp/libeye_tracking_dsp_sample_skel.so
 vendor/lib/rfsa/adsp/libhalide_hexagon_remote_skel.so
 vendor/lib/rfsa/adsp/libhdr_skel.so
 vendor/lib/rfsa/adsp/libmctfengine_skel.so
 vendor/lib/rfsa/adsp/libmobilenet_dsp_frc.so
 vendor/lib/rfsa/adsp/libmobilenet_dsp_frc_networks.so
-vendor/lib/rfsa/adsp/libqvr_3dof_tracker_skel.so
-vendor/lib/rfsa/adsp/libqvr_cam_dsp_driver_skel.so
-vendor/lib/rfsa/adsp/libqvr_dsp_driver_skel.so
 vendor/lib/rfsa/adsp/libtracker_6dof_skel_8450.so
 vendor/lib/rfsa/adsp/libvpp_ais.so
 vendor/lib/rfsa/adsp/libvpp_ais_networks.so
@@ -853,9 +795,6 @@ vendor/lib64/libsdsprpc.so
 vendor/lib64/libsysmon_cdsp_skel.so
 vendor/lib64/vendor.qti.hardware.dsp@1.0.so
 
-# Factory tests
-vendor/lib64/libmzfactory.so
-
 # Fingerprint - Payment services
 # Platform signing preserves android.uid.system for the app-to-HAL bridge.
 system/app/IFAAService/IFAAService.apk:system_ext/app/IFAAService/IFAAService.apk;EXTRACT_ONLY;FILEGROUP=m2391_ifaa_service_apk
@@ -882,11 +821,6 @@ vendor/firmware/fingerprint.b06
 vendor/firmware/fingerprint.b07
 vendor/firmware/fingerprint.b08
 vendor/firmware/fingerprint.mdt
-
-# FM
-vendor/bin/fm_qsoc_patches
-vendor/bin/fmconfig
-vendor/lib64/hw/vendor.qti.hardware.fm@1.0-impl.so
 
 # GNSS
 vendor/bin/edgnss-daemon
@@ -1861,16 +1795,11 @@ vendor/lib64/libspukeymintutils.so
 
 # Security - TEE and authentication
 vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk
-vendor/bin/GPTEE_Sample_client
 vendor/bin/hw/vendor.meizu.hardware.fido@2.0-service
 vendor/bin/hw/vendor.meizu.hardware.ifaa@1.0-service
 vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
-vendor/bin/qseecom_sample_client
 vendor/bin/qseecomd
 vendor/bin/rpmbClient
-vendor/bin/smcinvoke_example
-vendor/bin/smcinvoke_skeleton
-vendor/bin/smcinvoke_skeleton_cpp
 vendor/etc/gpfspath_oem_config.xml
 vendor/etc/init/qseecomd.rc
 vendor/etc/init/vendor.meizu.hardware.fido@2.0-service.rc
