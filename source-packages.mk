@@ -29,7 +29,6 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@7.1.vendor \
     android.hardware.authsecret@1.0.vendor \
     android.hardware.biometrics.common-V1-ndk.vendor \
-    android.hardware.biometrics.face@1.0.vendor \
     android.hardware.biometrics.fingerprint-V1-ndk.vendor \
     android.hardware.bluetooth.audio@2.0-impl \
     android.hardware.bluetooth.audio@2.0.vendor \

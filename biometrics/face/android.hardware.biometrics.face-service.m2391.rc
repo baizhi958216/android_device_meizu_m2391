@@ -1,5 +1,0 @@
-service vendor.face-m2391 /vendor/bin/hw/android.hardware.biometrics.face-service.m2391
-    class late_start
-    user system
-    group system camera
-    interface aidl android.hardware.biometrics.face.IFace/default
