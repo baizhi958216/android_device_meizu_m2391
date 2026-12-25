@@ -4,10 +4,39 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- CN firmware exposes no usable 6 GHz channels. Keep Wi-Fi 6 on 5 GHz. -->
-    <bool name="config_wifiSoftap6ghzSupported">false</bool>
+    <!-- WCN7850 (kiwi_v2) hardware capabilities. CN firmware exposes no usable
+         6 GHz SoftAP channels; keep SoftAP on 2.4/5 GHz Wi-Fi 6. -->
+    <bool name="config_vendor_softap_beacon_protection_supported">true</bool>
+    <bool name="config_vendor_softap_ocv_supported">true</bool>
+    <bool name="config_wifi5ghzSupport">true</bool>
+    <bool name="config_wifi6ghzSupport">true</bool>
+    <bool name="config_wifiBridgedSoftApSupported">true</bool>
+    <bool name="config_wifiConnectedFrequencyEnhancementEnabled">true</bool>
+    <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
+    <bool name="config_wifiEnablePartialInitialScan">true</bool>
+    <bool name="config_wifiForcedSoftApRestartWhenCountryCodeChanged">false</bool>
+    <bool name="config_wifiMultiStaLocalOnlyConcurrencyEnabled">true</bool>
+    <bool name="config_wifiMultiStaMultiInternetConcurrencyEnabled">true</bool>
+    <bool name="config_wifiMultiStaNetworkSwitchingMakeBeforeBreakEnabled">true</bool>
+    <bool name="config_wifiMultiStaRestrictedConcurrencyEnabled">true</bool>
+    <bool name="config_wifiNetworkCentricQosPolicyFeatureEnabled">true</bool>
+    <bool name="config_wifiSaeH2eSupported">true</bool>
+    <bool name="config_wifiSaeUpgradeOffloadEnabled">true</bool>
     <bool name="config_wifiSoftap5ghzSupported">true</bool>
+    <bool name="config_wifiSoftap6ghzSupported">false</bool>
+    <bool name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
+    <bool name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
     <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
+    <bool name="config_wifiSoftapIeee80211beSupported">true</bool>
+    <bool name="config_wifi_background_scan_support">true</bool>
+    <bool name="config_wifi_framework_enable_quick_connect">true</bool>
+    <bool name="config_wifi_softap_acs_supported">true</bool>
+    <bool name="config_wifi_softap_sae_supported">true</bool>
+
+    <integer name="config_wifiMaxNumWifiConfigurations">1000</integer>
+    <integer name="config_wifi_partial_scan_results_fetching_period_ms">1000</integer>
+
+    <string name="config_wifi_tcp_buffers" translatable="false">2097152,4194304,8388608,2097152,4194304,8388608</string>
 
     <integer-array name="config_wifiRssiLevelThresholds" translatable="false">
         <item>-88</item>

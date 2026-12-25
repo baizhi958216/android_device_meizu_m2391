@@ -1357,17 +1357,6 @@ vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 vendor/lib64/vendor.qti.hardware.vpp@1.3.so
 vendor/lib64/vendor.qti.hardware.vpp@2.0.so
 
-# Meizu resource overlays
-vendor/overlay/ConnectivityResCommon_Vendor_Mz.apk;EXTRACT_ONLY;FILEGROUP=m2391_ConnectivityResCommon_Vendor_Mz_blob
-vendor/overlay/FrameworksResCommon_Vendor_Mz.apk;EXTRACT_ONLY;FILEGROUP=m2391_FrameworksResCommon_Vendor_Mz_blob
-vendor/overlay/FrameworksResTarget_Vendor.apk;EXTRACT_ONLY;FILEGROUP=m2391_FrameworksResTarget_Vendor_blob
-vendor/overlay/MeizuFrameworksResTarget.apk;EXTRACT_ONLY;FILEGROUP=m2391_MeizuFrameworksResTarget_blob
-vendor/overlay/NetworkStackResCommon_Vendor_Mz.apk;EXTRACT_ONLY;FILEGROUP=m2391_NetworkStackResCommon_Vendor_Mz_blob
-vendor/overlay/SecureElementResTarget_Vendor.apk;EXTRACT_ONLY;FILEGROUP=m2391_SecureElementResTarget_Vendor_blob
-vendor/overlay/WifiResCommon_Vendor_Mz.apk;EXTRACT_ONLY;FILEGROUP=m2391_WifiResCommon_Vendor_Mz_blob
-vendor/overlay/WifiResTarget.apk;EXTRACT_ONLY;FILEGROUP=m2391_WifiResTarget_blob
-vendor/overlay/WifiResTarget_spf.apk;EXTRACT_ONLY;FILEGROUP=m2391_WifiResTarget_spf_blob
-
 # Memory and storage
 vendor/bin/hw/pasrknob
 vendor/bin/hw/vendor.qti.memory.pasrmanager@1.0-service
