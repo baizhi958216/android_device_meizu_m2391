@@ -10,7 +10,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ims_fixup import remove_ims_overlay
 from camera_multicam_fixup import fix_camera_multicam
-from uwb_hal_fixup import fix_uwb_hal
 
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.fixups_blob import blob_fixup
@@ -48,9 +47,11 @@ module = ExtractUtilsModule(
             r'(PROCESS_NAME=lowi-server\nPROCESS_ARGUMENT=\n)PROCESS_STATE=DISABLED\n',
             r'\1PROCESS_STATE=ENABLED\n\n',
         ),
-        # The OEM HAL asks read(2) for 4 bytes while expecting a full UCI packet.
-        # Pass the caller's real capacity so the driver can respect the bound.
-        'vendor/lib64/uwb_uci.helios.nxp4mz.so': blob_fixup().call(fix_uwb_hal),
+        # Retain caller receive buffer capacity instead of overwriting w2 with 4.
+        'vendor/lib64/uwb_uci.helios.nxp4mz.so': blob_fixup().sig_replace(
+            'c0 03 00 b4 82 00 80 52 f3 03 01 aa 50 38 00 94',
+            'c0 03 00 b4 1f 20 03 d5 f3 03 01 aa 50 38 00 94',
+        ),
         # The audio service is 64-bit, including the legacy effects fallback.
         'vendor/etc/audio/sku_kalama/audio_effects.conf':
             blob_fixup().regex_replace('/vendor/lib/soundfx/', '/vendor/lib64/soundfx/'),
@@ -105,15 +106,9 @@ module = ExtractUtilsModule(
             'vendor/lib64/libqtikeymint.so',
             'vendor/lib64/libspukeymint.so',
         ): blob_fixup().add_needed('android.hardware.security.rkp-V2-ndk.so'),
-        (
-            'vendor/lib/libqcodec2_core.so',
-            'vendor/lib64/libqcodec2_core.so',
-        ): blob_fixup().add_needed('libcodec2_m2391.so'),
+        'vendor/lib64/libqcodec2_core.so': blob_fixup().add_needed('libcodec2_m2391.so'),
         'vendor/lib64/vendor.libdpmframework.so': blob_fixup().replace_needed(
             'libhidlbase.so', 'libhidlbase-v32.so',
-        ),
-        'vendor/lib/vndk/libstagefright_omx.so': blob_fixup().replace_needed(
-            'libstagefright_foundation.so', 'libstagefright_foundation-meizu.so',
         ),
         'vendor/bin/slim_daemon': blob_fixup().add_needed('libemutls_m2391.so'),
         # These proprietary HIDL interfaces have no source metadata for init's
