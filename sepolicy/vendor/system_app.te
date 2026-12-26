@@ -16,4 +16,3 @@ get_prop(system_app, vendor_meizu_fingerprint_prop)
 # M2391Gestures toggles Goodix gesture masks and game touch mode.
 allow system_app sysfs_tp_file:dir r_dir_perms;
 allow system_app sysfs_tp_file:file rw_file_perms;
-allow system_app sysfs_touch_game_mode:file { getattr open write };

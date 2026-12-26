@@ -7,7 +7,6 @@
     <privapp-permissions package="org.lineageos.m2391.gestures">
         <permission name="android.permission.DEVICE_POWER" />
         <permission name="android.permission.INTERACT_ACROSS_USERS_FULL" />
-        <permission name="android.permission.MANAGE_ACTIVITY_TASKS" />
         <permission name="android.permission.USE_BIOMETRIC_INTERNAL" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
     </privapp-permissions>
