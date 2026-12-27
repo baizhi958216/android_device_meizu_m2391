@@ -23,9 +23,13 @@ module = ExtractUtilsModule(
         'device/meizu/m2391',
         'device/meizu/sm8550-common',
         'hardware/qcom-caf/sm8550',
+        'hardware/qcom-caf/thermal',
+        'hardware/qcom-caf/wlan/qcwcn',
+        'hardware/qcom-caf/wlan',
         'vendor/meizu/sm8550-common',
         'vendor/qcom/opensource/commonsys/display',
         'vendor/qcom/opensource/commonsys-intf/display',
+        'vendor/qcom/opensource/dataservices',
     ],
     blob_fixups={
         'vendor/etc/izat.conf': blob_fixup().regex_replace(
