@@ -1,8 +1,6 @@
-diff --git a/libc/Android.bp b/libc/Android.bp
-index ebc0c45..73cda9a 100644
 --- a/libc/Android.bp
 +++ b/libc/Android.bp
-@@ -996,7 +996,6 @@ cc_library_static {
+@@ -996,7 +996,6 @@
          "bionic/netinet_ether.cpp",
          "bionic/netinet_in.cpp",
          "bionic/nl_types.cpp",
@@ -10,11 +8,9 @@ index ebc0c45..73cda9a 100644
          "bionic/open.cpp",
          "bionic/pathconf.cpp",
          "bionic/pause.cpp",
-diff --git a/libc/SYSCALLS.TXT b/libc/SYSCALLS.TXT
-index 78078ba..3622ca4 100644
 --- a/libc/SYSCALLS.TXT
 +++ b/libc/SYSCALLS.TXT
-@@ -162,12 +162,12 @@ __openat:openat(int, const char*, int, mode_t) all
+@@ -162,12 +162,12 @@
  __faccessat:faccessat(int, const char*, int)  all
  __fchmodat:fchmodat(int, const char*, mode_t)  all
  fchownat(int, const char*, uid_t, gid_t, int)  all
@@ -30,7 +26,7 @@ index 78078ba..3622ca4 100644
  renameat2(int, const char*, int, const char*, unsigned)  all
  symlinkat(const char*, int, const char*)  all
  unlinkat(int, const char*, int)   all
-@@ -211,8 +211,8 @@ __fstatfs:fstatfs(int, struct statfs*)  lp64
+@@ -211,8 +211,8 @@
  __statfs64:statfs64(const char*, size_t, struct statfs*)  lp32
  __statfs:statfs(const char*, struct statfs*)  lp64
  
@@ -41,7 +37,7 @@ index 78078ba..3622ca4 100644
  
  # file system
  chdir(const char*)              all
-@@ -228,7 +228,7 @@ listxattr(const char*, char*, size_t) all
+@@ -228,7 +228,7 @@
  llistxattr(const char*, char*, size_t) all
  removexattr(const char*, const char*) all
  lremovexattr(const char*, const char*) all
@@ -50,8 +46,6 @@ index 78078ba..3622ca4 100644
  swapon(const char*, int) all
  swapoff(const char*) all
  
-diff --git a/libc/bionic/dirent.cpp b/libc/bionic/dirent.cpp
-index e782ae3..8921ca0 100644
 --- a/libc/bionic/dirent.cpp
 +++ b/libc/bionic/dirent.cpp
 @@ -41,7 +41,6 @@
@@ -62,7 +56,7 @@ index e782ae3..8921ca0 100644
  
  extern "C" int __getdents64(unsigned int, dirent*, unsigned int);
  
-@@ -117,21 +116,17 @@ static bool __fill_DIR(DIR* d) {
+@@ -117,21 +116,17 @@
  }
  
  static dirent* __readdir_locked(DIR* d) {
@@ -94,8 +88,6 @@ index e782ae3..8921ca0 100644
  }
  
  dirent* readdir(DIR* d) {
-diff --git a/libc/bionic/dup.cpp b/libc/bionic/dup.cpp
-index d0d50da..d9e89a5 100644
 --- a/libc/bionic/dup.cpp
 +++ b/libc/bionic/dup.cpp
 @@ -29,16 +29,13 @@
@@ -116,7 +108,7 @@ index d0d50da..d9e89a5 100644
  }
  
  int dup2(int old_fd, int new_fd) {
-@@ -52,13 +49,9 @@ int dup2(int old_fd, int new_fd) {
+@@ -52,13 +49,9 @@
      return old_fd;
    }
  
@@ -132,8 +124,6 @@ index d0d50da..d9e89a5 100644
 -  return FDTRACK_CREATE(rc);
 +  return FDTRACK_CREATE(__dup3(old_fd, new_fd, flags));
  }
-diff --git a/libc/bionic/faccessat.cpp b/libc/bionic/faccessat.cpp
-index e52aac2..1f38107 100644
 --- a/libc/bionic/faccessat.cpp
 +++ b/libc/bionic/faccessat.cpp
 @@ -30,8 +30,6 @@
@@ -145,25 +135,17 @@ index e52aac2..1f38107 100644
  extern "C" int __faccessat(int, const char*, int);
  
  int faccessat(int dirfd, const char* pathname, int mode, int flags) {
-@@ -58,15 +56,5 @@ int faccessat(int dirfd, const char* pathname, int mode, int flags) {
+@@ -58,10 +56,5 @@
      return -1;
    }
  
--  int result = __faccessat(dirfd, pathname, mode);
--  if (result == -1) {
--    return -1;
--  }
--
 -  if (obscura_hide_should_block_at(dirfd, pathname)) {
 -    errno = ENOENT;
 -    return -1;
 -  }
 -
--  return result;
-+  return __faccessat(dirfd, pathname, mode);
+   return __faccessat(dirfd, pathname, mode);
  }
-diff --git a/libc/bionic/fcntl.cpp b/libc/bionic/fcntl.cpp
-index bc8e9bd..7730a15 100644
 --- a/libc/bionic/fcntl.cpp
 +++ b/libc/bionic/fcntl.cpp
 @@ -29,7 +29,6 @@
@@ -174,7 +156,7 @@ index bc8e9bd..7730a15 100644
  #include "private/bionic_fdtrack.h"
  #include "private/bionic_fortify.h"
  
-@@ -55,10 +54,8 @@ int fcntl(int fd, int cmd, ...) {
+@@ -55,10 +54,8 @@
    int rc = __fcntl64(fd, cmd, arg);
  #endif
    if (cmd == F_DUPFD) {
@@ -185,8 +167,6 @@ index bc8e9bd..7730a15 100644
      return FDTRACK_CREATE_NAME("F_DUPFD_CLOEXEC", rc);
    }
    return rc;
-diff --git a/libc/bionic/fdsan.cpp b/libc/bionic/fdsan.cpp
-index 6938b79..382696c 100644
 --- a/libc/bionic/fdsan.cpp
 +++ b/libc/bionic/fdsan.cpp
 @@ -44,7 +44,6 @@
@@ -197,7 +177,7 @@ index 6938b79..382696c 100644
  #include "private/bionic_fdtrack.h"
  #include "private/bionic_globals.h"
  #include "private/bionic_inline_raise.h"
-@@ -248,7 +247,6 @@ int android_fdsan_close_with_tag(int fd, uint64_t expected_tag) {
+@@ -248,7 +247,6 @@
    }
  
    FDTRACK_CLOSE(fd);
@@ -205,8 +185,6 @@ index 6938b79..382696c 100644
    FdEntry* fde = GetFdEntry(fd);
    if (!fde) {
      return __close(fd);
-diff --git a/libc/bionic/lstat.cpp b/libc/bionic/lstat.cpp
-index 3c104d5..84d17e2 100644
 --- a/libc/bionic/lstat.cpp
 +++ b/libc/bionic/lstat.cpp
 @@ -26,33 +26,12 @@
@@ -244,8 +222,6 @@ index 3c104d5..84d17e2 100644
 +  return fstatat(AT_FDCWD, path, sb, AT_SYMLINK_NOFOLLOW);
  }
  __strong_alias(lstat64, lstat);
-diff --git a/libc/bionic/open.cpp b/libc/bionic/open.cpp
-index f28d0cc..bd8685a 100644
 --- a/libc/bionic/open.cpp
 +++ b/libc/bionic/open.cpp
 @@ -26,29 +26,16 @@
@@ -278,7 +254,40 @@ index f28d0cc..bd8685a 100644
  static inline int force_O_LARGEFILE(int flags) {
  #if defined(__LP64__)
    return flags; // No need, and aarch64's strace gets confused.
-@@ -67,7 +54,6 @@ int creat(const char* pathname, mode_t mode) {
+@@ -61,40 +48,12 @@
+   return ((flags & O_CREAT) == O_CREAT) || ((flags & O_TMPFILE) == O_TMPFILE);
+ }
+ 
+-static inline bool can_filter_open(int flags) {
+-  return (flags & O_ACCMODE) == O_RDONLY &&
+-         (flags & (O_CREAT | O_TRUNC | O_TMPFILE | O_PATH | O_DIRECTORY)) == 0;
+-}
+-
+-static int filter_readonly_file(const char* path, int flags) {
+-  if (!path || path[0] != '/' || !can_filter_open(flags)) return -1;
+-  int fd = obscura_hide_filter_proc(path);
+-  if (fd < 0) fd = obscura_hide_filter_vintf(path);
+-  if (fd < 0) fd = obscura_hide_filter_sepolicy(path);
+-  if (fd < 0) fd = obscura_hide_filter_build_prop(path);
+-  // O_NOFOLLOW only concerns the last component: regular files such as /proc/cmdline are
+-  // substituted as usual, while a symlink such as /proc/mounts must still fail with ELOOP.
+-  if (fd >= 0 && (flags & O_NOFOLLOW) && obscura_hide_is_symlink(path)) {
+-    close(fd);
+-    return -1;
+-  }
+-  return fd;
+-}
+-
+-static inline int finish_filtered(int filtered_fd, int flags) {
+-  if (filtered_fd >= 0 && (flags & O_CLOEXEC)) {
+-    fcntl(filtered_fd, F_SETFD, FD_CLOEXEC);
+-  }
+-  return filtered_fd;
+-}
+-
+ int creat(const char* pathname, mode_t mode) {
+   return open(pathname, O_CREAT | O_TRUNC | O_WRONLY, mode);
+ }
  __strong_alias(creat64, creat);
  
  int open(const char* pathname, int flags, ...) {
@@ -286,18 +295,12 @@ index f28d0cc..bd8685a 100644
    mode_t mode = 0;
  
    if (needs_mode(flags)) {
-@@ -77,44 +63,16 @@ int open(const char* pathname, int flags, ...) {
+@@ -104,32 +63,16 @@
      va_end(args);
    }
  
--  int filtered_fd = obscura_hide_filter_proc(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE(filtered_fd);
--  filtered_fd = obscura_hide_filter_vintf(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE(filtered_fd);
--  filtered_fd = obscura_hide_filter_sepolicy(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE(filtered_fd);
--  filtered_fd = obscura_hide_filter_build_prop(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE(filtered_fd);
+-  int filtered_fd = filter_readonly_file(pathname, flags);
+-  if (filtered_fd >= 0) return FDTRACK_CREATE(finish_filtered(filtered_fd, flags));
 -
 -  if (obscura_hide_should_block(pathname)) {
 -    errno = ENOENT;
@@ -311,14 +314,8 @@ index f28d0cc..bd8685a 100644
  int __open_2(const char* pathname, int flags) {
 -  pathname = redirect_proc_cpuinfo(pathname);
    if (needs_mode(flags)) __fortify_fatal("open: called with O_CREAT/O_TMPFILE but no mode");
--  int filtered_fd = obscura_hide_filter_proc(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("open", filtered_fd);
--  filtered_fd = obscura_hide_filter_vintf(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("open", filtered_fd);
--  filtered_fd = obscura_hide_filter_sepolicy(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("open", filtered_fd);
--  filtered_fd = obscura_hide_filter_build_prop(pathname);
--  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("open", filtered_fd);
+-  int filtered_fd = filter_readonly_file(pathname, flags);
+-  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("open", finish_filtered(filtered_fd, flags));
 -  if (obscura_hide_should_block(pathname)) {
 -    errno = ENOENT;
 -    return -1;
@@ -331,20 +328,12 @@ index f28d0cc..bd8685a 100644
    mode_t mode = 0;
  
    if (needs_mode(flags)) {
-@@ -124,42 +82,11 @@ int openat(int fd, const char *pathname, int flags, ...) {
+@@ -139,26 +82,11 @@
      va_end(args);
    }
  
--  if (fd == AT_FDCWD && pathname && pathname[0] == '/') {
--    int filtered_fd = obscura_hide_filter_proc(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--    filtered_fd = obscura_hide_filter_vintf(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--    filtered_fd = obscura_hide_filter_sepolicy(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--    filtered_fd = obscura_hide_filter_build_prop(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--  }
+-  int filtered_fd = filter_readonly_file(pathname, flags);
+-  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", finish_filtered(filtered_fd, flags));
 -
 -  if (obscura_hide_should_block_at(fd, pathname)) {
 -    errno = ENOENT;
@@ -358,24 +347,14 @@ index f28d0cc..bd8685a 100644
  int __openat_2(int fd, const char* pathname, int flags) {
 -  pathname = redirect_proc_cpuinfo(pathname);
    if (needs_mode(flags)) __fortify_fatal("open: called with O_CREAT/O_TMPFILE but no mode");
--  if (fd == AT_FDCWD && pathname && pathname[0] == '/') {
--    int filtered_fd = obscura_hide_filter_proc(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--    filtered_fd = obscura_hide_filter_vintf(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--    filtered_fd = obscura_hide_filter_sepolicy(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--    filtered_fd = obscura_hide_filter_build_prop(pathname);
--    if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", filtered_fd);
--  }
+-  int filtered_fd = filter_readonly_file(pathname, flags);
+-  if (filtered_fd >= 0) return FDTRACK_CREATE_NAME("openat", finish_filtered(filtered_fd, flags));
 -  if (obscura_hide_should_block_at(fd, pathname)) {
 -    errno = ENOENT;
 -    return -1;
 -  }
    return FDTRACK_CREATE_NAME("openat", __openat(fd, pathname, force_O_LARGEFILE(flags), 0));
  }
-diff --git a/libc/bionic/readlink.cpp b/libc/bionic/readlink.cpp
-index 8032c79..3bb7bc1 100644
 --- a/libc/bionic/readlink.cpp
 +++ b/libc/bionic/readlink.cpp
 @@ -26,32 +26,11 @@
@@ -409,10 +388,8 @@ index 8032c79..3bb7bc1 100644
 -  }
 -
 -  ssize_t ret = __readlinkat(dirfd, path, buf, size);
--  return obscura_hide_readlink_post(buf, size, ret);
+-  return obscura_hide_readlinkat_post(dirfd, path, buf, size, ret);
 -}
-diff --git a/libc/bionic/stat.cpp b/libc/bionic/stat.cpp
-index b343265..e71d9d4 100644
 --- a/libc/bionic/stat.cpp
 +++ b/libc/bionic/stat.cpp
 @@ -26,86 +26,12 @@
@@ -503,12 +480,13 @@ index b343265..e71d9d4 100644
 -  }
 -  return res;
 -}
-diff --git a/libc/bionic/sys_statfs.cpp b/libc/bionic/sys_statfs.cpp
-index 93d71db..d78de2d 100644
 --- a/libc/bionic/sys_statfs.cpp
 +++ b/libc/bionic/sys_statfs.cpp
-@@ -16,8 +16,6 @@
+@@ -14,11 +14,8 @@
+  * limitations under the License.
+  */
  
+-#include <errno.h>
  #include <sys/statfs.h>
  
 -#include "obscura_hide.h"
@@ -516,7 +494,7 @@ index 93d71db..d78de2d 100644
  // Paper over the fact that 32-bit kernels use fstatfs64/statfs64 with
  // an extra argument, but 64-bit kernels don't have the "64" bit suffix or
  // the extra size_t argument.
-@@ -41,7 +39,6 @@ int fstatfs(int fd, struct statfs* result) {
+@@ -42,22 +39,16 @@
    if (rc != 0) {
      return rc;
    }
@@ -524,8 +502,21 @@ index 93d71db..d78de2d 100644
    result->f_flags &= ~ST_VALID;
    return 0;
  }
-diff --git a/libc/bionic/system_property_api.cpp b/libc/bionic/system_property_api.cpp
-index 36a3ac9..34438e7 100644
+ __strong_alias(fstatfs64, fstatfs);
+ 
+ int statfs(const char* path, struct statfs* result) {
+-  if (obscura_hide_should_block(path)) {
+-    errno = ENOENT;
+-    return -1;
+-  }
+   int rc = __statfs64(path, sizeof(*result), result);
+   if (rc != 0) {
+     return rc;
+   }
+-  obscura_hide_spoof_statfs(path, result);
+   result->f_flags &= ~ST_VALID;
+   return 0;
+ }
 --- a/libc/bionic/system_property_api.cpp
 +++ b/libc/bionic/system_property_api.cpp
 @@ -32,10 +32,7 @@
@@ -539,7 +530,7 @@ index 36a3ac9..34438e7 100644
  
  static SystemProperties system_properties;
  static_assert(__is_trivially_constructible(SystemProperties),
-@@ -69,67 +66,12 @@ uint32_t __system_property_area_serial() {
+@@ -69,73 +66,12 @@
  
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
  const prop_info* __system_property_find(const char* name) {
@@ -552,7 +543,8 @@ index 36a3ac9..34438e7 100644
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
  int __system_property_read(const prop_info* pi, char* name, char* value) {
 -  int len = system_properties.Read(pi, name, value);
--  if (name && obscura_hide_should_spoof_prop(name, value)) {
+-  const char* prop_name = name ? name : (pi ? pi->name : nullptr);
+-  if (prop_name && obscura_hide_should_spoof_prop(prop_name, value)) {
 -    return strlen(value);
 -  }
 -  return len;
@@ -586,7 +578,8 @@ index 36a3ac9..34438e7 100644
 -                               is_ro ? 0u : (serial & 0xffffffu));
 -        return;
 -    }
--    const char* effective_val = obscura_hide_get_prop_override(name);
+-    char override_buffer[PROP_VALUE_MAX];
+-    const char* effective_val = obscura_hide_get_prop_override(name, override_buffer);
 -    char buf[PROP_VALUE_MAX];
 -    if (!effective_val) {
 -        effective_val = value;
@@ -601,14 +594,18 @@ index 36a3ac9..34438e7 100644
 -            }
 -        }
 -    }
--    uint32_t len = static_cast<uint32_t>(strlen(effective_val));
--    ctx->original_callback(ctx->original_cookie, name, effective_val,
--                           spoof_serial(is_ro, serial, len));
+-    if (effective_val != value) {
+-        uint32_t len = static_cast<uint32_t>(strlen(effective_val));
+-        ctx->original_callback(ctx->original_cookie, name, effective_val,
+-                               spoof_serial(is_ro, serial, len));
+-    } else {
+-        ctx->original_callback(ctx->original_cookie, name, value, serial);
+-    }
 +  return system_properties.Read(pi, name, value);
  }
  
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
-@@ -137,17 +79,12 @@ void __system_property_read_callback(const prop_info* pi,
+@@ -143,17 +79,12 @@
                                       void (*callback)(void* cookie, const char* name,
                                                        const char* value, uint32_t serial),
                                       void* cookie) {
@@ -628,7 +625,7 @@ index 36a3ac9..34438e7 100644
  }
  
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
-@@ -163,28 +100,13 @@ int __system_property_add(const char* name, unsigned int namelen, const char* va
+@@ -169,26 +100,13 @@
  
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
  uint32_t __system_property_serial(const prop_info* pi) {
@@ -644,14 +641,12 @@ index 36a3ac9..34438e7 100644
 -      return is_ro ? 0u : (real_serial & 0xffffffu);
 -  }
 -
--  const char* override_val = obscura_hide_get_prop_override(name);
+-  char override_buffer[PROP_VALUE_MAX];
+-  const char* override_val = obscura_hide_get_prop_override(name, override_buffer);
 -  if (override_val) {
 -      return spoof_serial(is_ro, real_serial,
 -                          static_cast<uint32_t>(strlen(override_val)));
 -  }
--
--  if (is_ro)
--      return spoof_serial(is_ro, real_serial, real_serial >> 24);
 -
 -  return real_serial;
 +  // N.B. a previous version of this function was much heavier-weight
@@ -664,7 +659,7 @@ index 36a3ac9..34438e7 100644
  }
  
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
-@@ -203,35 +125,9 @@ const prop_info* __system_property_find_nth(unsigned n) {
+@@ -207,35 +125,9 @@
    return system_properties.FindNth(n);
  }
  
@@ -701,23 +696,3 @@ index 36a3ac9..34438e7 100644
  }
  
  __BIONIC_WEAK_FOR_NATIVE_BRIDGE
-diff --git a/libc/system_properties/system_properties.cpp b/libc/system_properties/system_properties.cpp
-index dda504a..cbf8af0 100644
---- a/libc/system_properties/system_properties.cpp
-+++ b/libc/system_properties/system_properties.cpp
-@@ -238,7 +238,14 @@ uint32_t SystemProperties::ReadMutablePropertyValue(const prop_info* pi, char* v
- int SystemProperties::Read(const prop_info* pi, char* name, char* value) {
-   uint32_t serial = ReadMutablePropertyValue(pi, value);
-   if (name != nullptr) {
--    strlcpy(name, pi->name, PROP_NAME_MAX);
-+    size_t namelen = strlcpy(name, pi->name, PROP_NAME_MAX);
-+    if (namelen >= PROP_NAME_MAX) {
-+      async_safe_format_log(ANDROID_LOG_ERROR, "libc",
-+                            "The property name length for \"%s\" is >= %d;"
-+                            " please use __system_property_read_callback"
-+                            " to read this property. (the name is truncated to \"%s\")",
-+                            pi->name, PROP_NAME_MAX - 1, name);
-+    }
-   }
-   if (is_read_only(pi->name) && pi->is_long()) {
-     async_safe_format_log(
