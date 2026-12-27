@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="updater_server_url" translatable="false">https://ota.azhi.moe/evox/m2391.json</string>
+    <string name="report_issue_url" translatable="false">https://github.com/meizu-sm8550/android_device_meizu_m2391/issues</string>
+</resources>
