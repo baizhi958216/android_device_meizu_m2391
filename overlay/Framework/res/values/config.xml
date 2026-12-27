@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The AIDL HAL reports (540,1807,r95) in 1080x2400 pixels. SystemUI
+         scales from the maximum physical mode (1440x3200), so use 4/3 here.
+         Despite its name, config_sfps_sensor_props overrides AIDL UDFPS too.
+    -->
+    <array name="config_sfps_sensor_props" translatable="false">
+        <item>@array/m2391_udfps_sensor_location</item>
+    </array>
+    <array name="m2391_udfps_sensor_location" translatable="false">
+        <item>""</item>
+        <item>720</item>
+        <item>2409</item>
+        <item>127</item>
+    </array>
+    <!-- Default to 120 Hz so the Samsung E6 panel enables ADFR (which is
+         gated on 120 Hz timing and rejected at 90 Hz). -->
+    <integer name="config_defaultRefreshRate">120</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
+    <!-- Preserve the stock panel's minimum of 7 on its 0..4095 backlight scale. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.001709402</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <!-- Stock m2391 ambient-lux curve; the initial zero-lux point is implicit. -->
+    <integer-array name="config_autoBrightnessLevels" translatable="false">
+        <item>1</item>
+        <item>6</item>
+        <item>18</item>
+        <item>32</item>
+        <item>56</item>
+        <item>114</item>
+        <item>223</item>
+        <item>455</item>
+        <item>665</item>
+        <item>873</item>
+        <item>1320</item>
+        <item>1515</item>
+        <item>1750</item>
+        <item>2060</item>
+        <item>3020</item>
+        <item>5020</item>
+        <item>8000</item>
+        <item>65000</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits" translatable="false">
+        <item>6.5</item>
+        <item>6.5</item>
+        <item>28.5</item>
+        <item>59.1</item>
+        <item>59.1</item>
+        <item>70.4</item>
+        <item>76.5</item>
+        <item>120.4</item>
+        <item>154.4</item>
+        <item>208.3</item>
+        <item>217.7</item>
+        <item>250.4</item>
+        <item>309.8</item>
+        <item>333.9</item>
+        <item>396.8</item>
+        <item>432.6</item>
+        <item>480.7</item>
+        <item>491.6</item>
+        <item>1086.0</item>
+    </array>
+</resources>

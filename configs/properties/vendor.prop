@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Fingerprint
+persist.vendor.qfp=true
+vendor.meizu.fingerprint.height=190
+vendor.meizu.fingerprint.in-display=true
+vendor.meizu.fingerprint.width=190
+vendor.meizu.fingerprint.x=540
+vendor.meizu.fingerprint.y=1807
+
+# UWB
+ro.hardware.uwb_uci=SR1XX

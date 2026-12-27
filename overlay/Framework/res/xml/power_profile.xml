@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<device name="Android">
+    <item name="ambient.on.display0">39.66</item>
+    <item name="screen.on.display0">64</item>
+    <item name="screen.full.display0">300.02</item>
+    <item name="bluetooth.active">52.14</item>
+    <item name="bluetooth.on">0.81</item>
+    <item name="wifi.on">0.94</item>
+    <item name="wifi.active">135.04</item>
+    <item name="wifi.scan">61.89</item>
+    <item name="audio">61.11</item>
+    <item name="video">142.26</item>
+    <item name="camera.flashlight">73.75</item>
+    <item name="camera.avg">553.36</item>
+    <item name="gps.on">0.73</item>
+    <item name="radio.active">172.18</item>
+    <item name="radio.scanning">1.43</item>
+    <array name="radio.on">
+        <value>4.18</value>
+        <value>4.18</value>
+    </array>
+    <array name="cpu.active">
+        <value>0.1</value>
+    </array>
+    <array name="cpu.clusters.cores">
+        <value>3</value>
+        <value>4</value>
+        <value>1</value>
+    </array>
+    <array name="cpu.core_speeds.cluster0">
+        <value>307200</value>
+        <value>441600</value>
+        <value>556800</value>
+        <value>672000</value>
+        <value>787200</value>
+        <value>902400</value>
+        <value>1017600</value>
+        <value>1113600</value>
+        <value>1228800</value>
+        <value>1344000</value>
+        <value>1459200</value>
+        <value>1555200</value>
+        <value>1670400</value>
+        <value>1785600</value>
+        <value>1900800</value>
+        <value>2016000</value>
+    </array>
+    <array name="cpu.core_power.cluster0">
+        <value>6</value>
+        <value>8</value>
+        <value>10</value>
+        <value>13</value>
+        <value>14</value>
+        <value>16</value>
+        <value>19</value>
+        <value>22</value>
+        <value>25</value>
+        <value>29</value>
+        <value>34</value>
+        <value>37</value>
+        <value>44</value>
+        <value>47</value>
+        <value>52</value>
+        <value>57</value>
+    </array>
+    <array name="cpu.core_speeds.cluster1">
+        <value>499200</value>
+        <value>614400</value>
+        <value>729600</value>
+        <value>844800</value>
+        <value>940800</value>
+        <value>1056000</value>
+        <value>1171200</value>
+        <value>1286400</value>
+        <value>1401600</value>
+        <value>1536000</value>
+        <value>1651200</value>
+        <value>1785600</value>
+        <value>1920000</value>
+        <value>2054400</value>
+        <value>2188800</value>
+        <value>2323200</value>
+        <value>2457600</value>
+        <value>2592000</value>
+        <value>2707200</value>
+        <value>2803200</value>
+    </array>
+    <array name="cpu.core_power.cluster1">
+        <value>11</value>
+        <value>15</value>
+        <value>19</value>
+        <value>22</value>
+        <value>26</value>
+        <value>33</value>
+        <value>38</value>
+        <value>44</value>
+        <value>51</value>
+        <value>60</value>
+        <value>68</value>
+        <value>78</value>
+        <value>91</value>
+        <value>118</value>
+        <value>133</value>
+        <value>154</value>
+        <value>179</value>
+        <value>193</value>
+        <value>216</value>
+        <value>243</value>
+    </array>
+    <array name="cpu.core_speeds.cluster2">
+        <value>595200</value>
+        <value>729600</value>
+        <value>864000</value>
+        <value>998400</value>
+        <value>1132800</value>
+        <value>1248000</value>
+        <value>1363200</value>
+        <value>1478400</value>
+        <value>1593600</value>
+        <value>1708800</value>
+        <value>1843200</value>
+        <value>1977600</value>
+        <value>2092800</value>
+        <value>2227200</value>
+        <value>2342400</value>
+        <value>2476800</value>
+        <value>2592000</value>
+        <value>2726400</value>
+        <value>2841600</value>
+        <value>2956800</value>
+        <value>3187200</value>
+    </array>
+    <array name="cpu.core_power.cluster2">
+        <value>33</value>
+        <value>44</value>
+        <value>53</value>
+        <value>64</value>
+        <value>75</value>
+        <value>86</value>
+        <value>98</value>
+        <value>109</value>
+        <value>120</value>
+        <value>135</value>
+        <value>158</value>
+        <value>180</value>
+        <value>205</value>
+        <value>234</value>
+        <value>272</value>
+        <value>339</value>
+        <value>374</value>
+        <value>420</value>
+        <value>473</value>
+        <value>516</value>
+        <value>665</value>
+    </array>
+    <item name="cpu.idle">8.74</item>
+    <array name="memory.bandwidths">
+        <value>22.7</value>
+    </array>
+    <item name="battery.capacity">5000</item>
+    <item name="wifi.controller.idle">1</item>
+    <item name="wifi.controller.rx">176</item>
+    <item name="wifi.controller.tx">200</item>
+    <array name="wifi.controller.tx_levels">
+        <value>1</value>
+    </array>
+    <item name="wifi.controller.voltage">3700</item>
+    <array name="wifi.batchedscan">
+        <value>.0002</value>
+        <value>.002</value>
+        <value>.02</value>
+        <value>.2</value>
+        <value>2</value>
+    </array>
+    <modem>
+        <sleep>0</sleep>
+        <idle>0</idle>
+        <active rat="DEFAULT">
+            <receive>0</receive>
+            <transmit level="0">0</transmit>
+            <transmit level="1">0</transmit>
+            <transmit level="2">0</transmit>
+            <transmit level="3">0</transmit>
+            <transmit level="4">0</transmit>
+        </active>
+    </modem>
+    <item name="modem.controller.voltage">0</item>
+    <array name="gps.signalqualitybased">
+        <value>0</value>
+        <value>0</value>
+    </array>
+    <item name="gps.voltage">0</item>
+</device>

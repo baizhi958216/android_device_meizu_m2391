@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <bool name="config_enableAuxCameras">true</bool>
+    <!-- Keep standalone main, ultrawide and telephoto cameras for manual lens
+         selection. Logical camera 4 duplicates the main camera's 1x entry. -->
+    <string-array name="config_ignoredAuxCameraIds">
+        <item>4</item>
+    </string-array>
+    <bool name="config_ignoreLogicalAuxCameras">true</bool>
+</resources>

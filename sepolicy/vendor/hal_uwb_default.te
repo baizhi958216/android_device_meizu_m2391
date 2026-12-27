@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+allow hal_uwb_default vendor_uwb_prop:property_service set;
+get_prop(hal_uwb_default, vendor_uwb_prop)
+
+allow hal_uwb_default uwb_device:chr_file rw_file_perms;
+allow hal_uwb_default uwb_vendor_data_file:dir create_dir_perms;
+allow hal_uwb_default uwb_vendor_data_file:file create_file_perms;
+allow hal_uwb_default vendor_persist_uwb_file:dir r_dir_perms;
+allow hal_uwb_default mnt_vendor_file:dir search;
+allow hal_uwb_default vendor_persist_uwb_file:file r_file_perms;
+allow hal_uwb_default proc_mz_info:file r_file_perms;

@@ -1,0 +1,29 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# All unpinned firmware images from this list are from MEIZU 20 Pro (meizu20Pro),
+# Flyme 12.7.0.0A (Android 16, build 1764145455, security patch 2026-10-01).
+
+# Firmware
+abl.img;AB
+aop.img;AB
+aop_config.img;AB
+bluetooth.img;AB
+cpucp.img;AB
+devcfg.img;AB
+dsp.img;AB
+featenabler.img;AB
+hyp.img;AB
+imagefv.img;AB
+keymaster.img;AB
+modem.img;AB
+qupfw.img;AB
+shrm.img;AB
+tz.img;AB
+uefi.img;AB
+uefisecapp.img;AB
+xbl.img;AB
+xbl_config.img;AB
+xbl_ramdump.img;AB

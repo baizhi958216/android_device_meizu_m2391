@@ -1,0 +1,7 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Stock IFAA device ID is MEIZU-M2391, derived from this property.
+ro.product.mobile.name=m2391
