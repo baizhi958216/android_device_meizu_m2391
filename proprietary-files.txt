@@ -394,7 +394,6 @@ vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
 
 # DRM and HDCP
-vendor/lib64/libwvaidl.so
 
 # DSP - ADSP modules
 vendor/lib/rfsa/adsp/bm3a68v08s11n29.bin
@@ -563,7 +562,6 @@ vendor/etc/media_codecs_performance_kalama_vendor.xml
 vendor/lib64/libffmpeg_utils.so
 vendor/lib64/libjpege.so
 vendor/lib64/libqc2audio_hwaudiocodec.so
-vendor/lib64/libqcodec2_filterbase.so
 vendor/lib64/libsffmpeg.so
 vendor/lib64/libstagefright_soft_ffmpegadec.so
 vendor/lib64/libstagefright_soft_ffmpegvdec.so
@@ -593,14 +591,10 @@ vendor/etc/res/images/default/charger/meizu_fhd_background.png
 vendor/etc/res/images/default/charger/meizu_fhd_bat_ac_low.png
 
 # RIL
-vendor/lib64/libqcrilNr.so
 vendor/lib64/libqcrilNrSocketModule.so
 vendor/lib64/libqcrilNrVoiceModule.so
 vendor/lib64/libril-qc-ltedirectdisc.so
 vendor/lib64/libril-qc-radioconfig.so
-vendor/lib64/qcrilNrQmiModule.so
-vendor/lib64/qcrilNr_aidl_IRadioConfig.so
-vendor/lib64/qcrilNr_aidl_IRadioNetwork.so
 
 # RIL - Firmware
 vendor/firmware/CAMERA_ICP.mbn
@@ -815,7 +809,6 @@ vendor/lib64/camera/com.qti.sensormodule.sunny_s5k33dxx_front.bin
 vendor/lib64/libqsh_utils.so
 vendor/lib64/libsensors.hal.tof.so
 vendor/lib64/libsensors.hal.tof.st.so
-vendor/lib64/libsnsapi.so
 vendor/lib64/sensors.ssc.so
 vendor/lib64/vendor.meizu.sensor_aux_m2391@1.0-default-impl.so
 
@@ -831,8 +824,6 @@ vendor/etc/thermal.mid.conf
 vendor/etc/thermal.monkey.conf
 vendor/etc/thermal.sgame.conf
 vendor/etc/thermal.super.conf
-vendor/lib64/liblmthermallistner.so
-vendor/lib64/libthermalclient.so
 vendor/lib64/vendor.qti.hardware.limits@1.0.so
 vendor/lib64/vendor.qti.hardware.limits@1.1.so
 vendor/lib64/vendor.qti.hardware.limits@1.2.so
