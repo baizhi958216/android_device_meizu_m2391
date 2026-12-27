@@ -14,6 +14,10 @@ PRODUCT_SOONG_NAMESPACES += $(DEVICE_PATH)
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 33
 
+# Prioritize install completion; ART verifies/optimizes via background dexopt.
+PRODUCT_SYSTEM_PROPERTIES += \
+    pm.dexopt.install=skip
+
 # Audio
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/audio/resourcemanager_kalama_mtp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_kalama/resourcemanager_kalama_mtp.xml \
